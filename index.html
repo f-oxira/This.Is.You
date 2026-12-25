@@ -1,172 +1,42 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#05080c">
-<meta name="description" content="This Is You is a Minecraft identity mod for names, pronouns, flags, profile cards and personas.">
-<title>This Is You — Your identity, in-game</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17111f">
+<meta name="description" content="Show your names, pronouns and flags in Minecraft. Make a profile that feels like you.">
+<title>This Is You — Your identity, in Minecraft</title>
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#05080c;--raised:#0b1118;--inset:#020407;--line:#172b3a;--line-soft:#10202c;--text:#e8f6ff;--muted:#9bb6c7;--faint:#668397;--accent:#38bdf8;--accent-soft:rgba(56,189,248,.16);--pink:#d889c8;--gold:#e9c76b;--serif:"Source Serif 4",Georgia,serif;--sans:"IBM Plex Sans",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
-*{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;overflow:hidden}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-a{color:inherit;text-decoration:none}button{font:inherit}
-.site{height:100vh;height:100dvh;min-height:440px;display:grid;grid-template-rows:64px minmax(0,1fr) 52px;overflow:hidden}
-.header{border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,54px);gap:24px}
-.brand{display:flex;align-items:center;gap:11px;font:600 16px var(--sans);letter-spacing:-.02em;white-space:nowrap}
-.brand img{width:30px;height:30px;object-fit:contain}
-.brand .accent{color:var(--accent)}
-.nav{display:flex;align-items:center;gap:4px}
-.nav button{border:0;background:transparent;color:var(--muted);padding:9px 12px;font:500 13px var(--sans);cursor:pointer;border-bottom:2px solid transparent}
-.nav button:hover,.nav button[aria-pressed=true]{color:var(--text)}
-.nav button[aria-pressed=true]{border-bottom-color:var(--accent)}
-.nav .external{color:var(--accent);margin-left:8px}
-.main{min-height:0;position:relative;display:flex;align-items:center}
-.home{width:min(1160px,calc(100% - 2 * clamp(18px,4vw,54px)));margin:auto;display:grid;grid-template-columns:minmax(300px,.9fr) minmax(360px,1.1fr);gap:clamp(28px,5vw,76px);align-items:center}
-.copy{min-width:0}
-.kicker{font:500 11px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:23px}
-h1{font:500 clamp(46px,5.8vw,76px)/.99 var(--serif);letter-spacing:-.045em;margin:0 0 22px;max-width:10ch}
-h1 span{color:var(--accent)}
-.lede{max-width:430px;color:var(--muted);font:400 clamp(15px,1.35vw,18px)/1.65 var(--sans);margin:0 0 27px}
-.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.button{display:inline-flex;align-items:center;gap:9px;padding:11px 17px;border:1px solid var(--line);border-radius:5px;font:600 13px var(--sans);transition:border-color .15s,background .15s}
-.button.primary{background:var(--accent);border-color:var(--accent);color:#031018}
-.button.primary:hover{background:#7dd3fc;border-color:#7dd3fc}
-.button.secondary:hover{border-color:var(--accent);background:var(--raised)}
-.meta{margin-top:25px;color:var(--faint);font:11px/1.7 var(--mono);letter-spacing:.025em}
-.preview{min-width:0;position:relative}
-.preview-frame{border:1px solid var(--line);background:var(--inset);padding:8px;border-radius:5px}
-.preview-frame img{display:block;width:100%;max-height:min(57vh,560px);object-fit:contain}
-.preview-caption{display:flex;justify-content:space-between;gap:15px;padding-top:11px;color:var(--faint);font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.preview-caption strong{color:var(--accent);font-weight:500}
-.panel{display:none;width:min(1080px,calc(100% - 2 * clamp(18px,4vw,54px)));margin:auto;grid-template-columns:minmax(230px,.72fr) minmax(0,1.28fr);gap:clamp(28px,7vw,100px);align-items:center}
-.panel.active{display:grid}
-.panel-intro h2{font:500 clamp(36px,4.7vw,60px)/1.04 var(--serif);letter-spacing:-.035em;margin:0 0 17px}
-.panel-intro p{color:var(--muted);font:15px/1.7 var(--sans);margin:0;max-width:360px}
-.panel-label{font:500 10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
-.rows{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line-soft);font:14px/1.45 var(--sans)}
-.row .num{font:12px var(--mono);color:var(--accent);padding-top:2px}
-.row strong{display:block;font-weight:600;color:var(--text);margin-bottom:2px}
-.row span{color:var(--muted)}
-.footer{border-top:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(18px,4vw,54px);color:var(--faint);font:10px var(--mono);letter-spacing:.04em;text-transform:uppercase}
-.footer .right{display:flex;gap:18px}
-.footer a:hover{color:var(--accent)}
-@media(max-width:760px){
-.site{grid-template-rows:58px minmax(0,1fr) 48px}
-.header{padding:0 16px;gap:8px}.brand{font-size:14px;gap:7px}.brand img{width:25px;height:25px}
-.nav{gap:0}.nav button{font-size:11px;padding:8px 7px}.nav .external{display:none}
-.home{width:calc(100% - 36px);grid-template-columns:1fr;gap:14px;align-content:center}
-.kicker{font-size:9px;margin-bottom:13px}
-h1{font-size:clamp(42px,9.5vw,64px);margin-bottom:13px;max-width:12ch}
-.lede{font-size:13px;line-height:1.5;max-width:420px;margin-bottom:15px}
-.actions{gap:8px}.button{padding:9px 12px;font-size:11px}
-.meta{margin-top:12px;font-size:9px}
-.preview{width:min(100%,520px);margin:0 auto}
-.preview-frame{padding:5px}.preview-frame img{max-height:25vh}
-.preview-caption{font-size:8px;padding-top:6px}
-.panel{width:calc(100% - 36px);grid-template-columns:1fr;gap:17px;align-content:center}
-.panel-intro h2{font-size:clamp(34px,8vw,48px);margin-bottom:8px}
-.panel-intro p{font-size:12px;line-height:1.5}
-.panel-label{font-size:9px;margin-bottom:8px}
-.row{font-size:11px;padding:8px 0;grid-template-columns:28px 1fr;gap:8px}
-.row .num{font-size:10px}
-.footer{padding:0 14px;font-size:8px}.footer .right{gap:10px}
-}
-@media(max-width:390px){
-.nav button{font-size:10px;padding:7px 5px}
-.home{gap:10px}.kicker{margin-bottom:9px}h1{font-size:40px}
-.lede{font-size:12px}.preview-frame img{max-height:21vh}
-.footer .right a:first-child{display:none}
-}
-@media(max-height:600px) and (min-width:761px){
-.site{grid-template-rows:52px minmax(0,1fr) 42px}
-.home{gap:34px}
-.kicker{margin-bottom:12px}h1{font-size:clamp(42px,5vw,62px);margin-bottom:13px}
-.lede{font-size:14px;margin-bottom:16px}.meta{margin-top:13px}
-.preview-frame img{max-height:48vh}
-.panel-intro h2{font-size:42px}.row{padding:8px 0}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <div class="site">
 <header class="header">
-<a class="brand" href="#" aria-label="This Is You home"><img src="assets/logo.png" alt=""><span>This <span class="accent">Is</span> You</span></a>
-<nav class="nav" aria-label="Explore">
-<button type="button" data-view="home" aria-pressed="true">Overview</button>
-<button type="button" data-view="features" aria-pressed="false">Features</button>
-<button type="button" data-view="privacy" aria-pressed="false">Privacy</button>
-<button type="button" data-view="install" aria-pressed="false">Install</button>
-<a class="nav button external" href="https://www.curseforge.com/minecraft/mc-mods/this-is-you" target="_blank" rel="noopener noreferrer">CurseForge ↗</a>
+<a class="brand" href="./"><img src="assets/logo.png" alt="">This <em>Is</em> You</a>
+<nav class="nav" aria-label="Main navigation">
+<a href="./" aria-current="page">Overview</a>
+<a href="features/">Features</a>
+<a href="privacy/">Privacy</a>
+<a href="install/">Install</a>
+<a class="download" href="https://www.curseforge.com/minecraft/mc-mods/this-is-you" target="_blank" rel="noopener noreferrer">Get the mod ↗</a>
 </nav>
 </header>
-<main class="main">
-<section class="home view active" id="view-home">
-<div class="copy">
-<div class="kicker">A Minecraft identity mod</div>
-<h1>Be known<br>as <span>yourself.</span></h1>
-<p class="lede">Your names, pronouns, flags and the details that make you you. Bring them into Minecraft, and choose what the world gets to see.</p>
+<main class="home">
+<section>
+<div class="eyebrow">A Minecraft identity mod</div>
+<h1>Show up as <span>yourself.</span></h1>
+<p class="lede">Your names, pronouns, flags and all the little details that make you you. Bring them into Minecraft, and choose how much of yourself you share.</p>
 <div class="actions">
 <a class="button primary" href="https://www.curseforge.com/minecraft/mc-mods/this-is-you" target="_blank" rel="noopener noreferrer">Get the mod <span>↗</span></a>
-<a class="button secondary" href="https://discord.gg/dmHM8psVQA" target="_blank" rel="noopener noreferrer">Community <span>↗</span></a>
+<a class="button secondary" href="features/">Explore features <span>→</span></a>
 </div>
-<div class="meta">Fabric · Client-side · Minecraft Java 26.2<br>297 flags · Custom profiles · Server personas</div>
-</div>
-<figure class="preview">
-<div class="preview-frame"><img src="assets/gallery/01_profile_card.png" alt="This Is You profile card shown in Minecraft"></div>
-<figcaption class="preview-caption"><span>In-game / Player profile</span><strong>01 — 06</strong></figcaption>
+<div class="facts"><span><b>297</b> flags</span><span><b>6</b> languages</span><span>Client-side · Fabric</span></div>
+</section>
+<figure class="visual">
+<div class="shot"><img src="assets/gallery/01_profile_card.png" alt="An example This Is You player profile card in Minecraft"><figcaption class="shot-label"><span>Inside the game / Player profile</span><b>This Is You</b></figcaption></div>
 </figure>
-</section>
-<section class="panel" id="view-features">
-<div class="panel-intro"><div class="panel-label">01 / Features</div><h2>Identity is<br>more than a name.</h2><p>Build a profile from the details you want to share. Each part can be personalised and shown throughout your game.</p></div>
-<div class="rows">
-<div class="row"><span class="num">01</span><div><strong>Names & pronouns</strong><span>Multiple sets, each with its own preference status: Yes, Okay, Jokingly, Only if we're close or Nope.</span></div></div>
-<div class="row"><span class="num">02</span><div><strong>Flags & custom designs</strong><span>297 pride, country and region flags, plus an in-game flag maker.</span></div></div>
-<div class="row"><span class="num">03</span><div><strong>Profile cards</strong><span>Open a player's card with I, or hover over a chat name for a quick profile.</span></div></div>
-<div class="row"><span class="num">04</span><div><strong>Personal style</strong><span>Colours, gradients, name effects, card themes, pride capes and identity tags.</span></div></div>
-<div class="row"><span class="num">05</span><div><strong>Personas & community</strong><span>Different profiles per server, quick mood, friends and an approved guestbook.</span></div></div>
-</div>
-</section>
-<section class="panel" id="view-privacy">
-<div class="panel-intro"><div class="panel-label">02 / Privacy</div><h2>Yours to share.<br>Yours to keep.</h2><p>Nothing about your profile should be assumed public. Choose the audience for each detail, or hide the whole thing.</p></div>
-<div class="rows">
-<div class="row"><span class="num">01</span><div><strong>Per-field visibility</strong><span>Set each detail to Everyone, Friends or Nobody.</span></div></div>
-<div class="row"><span class="num">02</span><div><strong>Whole-profile control</strong><span>Hide your profile whenever you want.</span></div></div>
-<div class="row"><span class="num">03</span><div><strong>Birthday privacy</strong><span>Only the day and month are used. Never the year.</span></div></div>
-<div class="row"><span class="num">04</span><div><strong>Account protection</strong><span>Online profile changes are validated against your Microsoft account.</span></div></div>
-<div class="row"><span class="num">05</span><div><strong>Delete your data</strong><span>Remove your profile data from the in-game settings.</span></div></div>
-</div>
-</section>
-<section class="panel" id="view-install">
-<div class="panel-intro"><div class="panel-label">03 / Getting started</div><h2>Set up in<br>a few steps.</h2><p>This Is You is client-side. Your server does not need to install it, but other players need the mod to see your profile.</p><div class="meta">Minecraft Java 26.2 · Fabric Loader 0.18.4+ · Fabric API</div></div>
-<div class="rows">
-<div class="row"><span class="num">01</span><div><strong>Install the requirements</strong><span>Use Minecraft Java Edition 26.2, Fabric Loader 0.18.4 or newer, and Fabric API.</span></div></div>
-<div class="row"><span class="num">02</span><div><strong>Open your profile</strong><span>Press N to open the This Is You menu and add the details you want.</span></div></div>
-<div class="row"><span class="num">03</span><div><strong>View player cards</strong><span>Look at a player and press I to open their profile card.</span></div></div>
-<div class="row"><span class="num">04</span><div><strong>Switch personas</strong><span>Press J to manage different profiles for different servers.</span></div></div>
-<div class="row"><span class="num">05</span><div><strong>Find the mod</strong><span><a href="https://www.curseforge.com/minecraft/mc-mods/this-is-you" target="_blank" rel="noopener noreferrer">View the CurseForge project ↗</a></span></div></div>
-</div>
-</section>
 </main>
-<footer class="footer"><span>© 2026 This Is You · Made by Foxira</span><div class="right"><a href="https://github.com/f-oxira/This-Is-You" target="_blank" rel="noopener noreferrer">Source</a><a href="https://discord.gg/dmHM8psVQA" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.curseforge.com/minecraft/mc-mods/this-is-you" target="_blank" rel="noopener noreferrer">CurseForge</a></div></footer>
+<footer class="footer"><span>© 2026 This Is You · Made by Foxira</span><div class="footer-links"><a href="https://github.com/f-oxira/This-Is-You" target="_blank" rel="noopener noreferrer">Source</a><a href="https://discord.gg/dmHM8psVQA" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.curseforge.com/minecraft/mc-mods/this-is-you" target="_blank" rel="noopener noreferrer">CurseForge</a></div></footer>
 </div>
-<script>
-const buttons=[...document.querySelectorAll("[data-view]")];
-const views=[...document.querySelectorAll(".home,.panel")];
-function showView(name){views.forEach(view=>view.classList.toggle("active",view.id==="view-"+name));buttons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.view===name)));}
-buttons.forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
-</script>
-<style>
-.home.active{display:grid}
-.panel.active{display:grid}
-</style>
 </body>
 </html>
