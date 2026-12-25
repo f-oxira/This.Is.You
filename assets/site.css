@@ -222,3 +222,19 @@ main{width:min(1200px,calc(100% - 2 * clamp(22px,5.5vw,88px)));margin:auto}
   .shot-image img.gallery-spin-in,
   .shot-image img.gallery-spin-out{animation:none!important}
 }
+
+
+/* Pixel-sharp gallery: keep the screenshot plane flat; depth stays in the frame only. */
+.visual{perspective:none!important}
+.shot{transform:none!important;transform-style:flat!important}
+.shot-image{transform:none!important;perspective:none!important}
+.shot-image img,
+.shot-image img.gallery-next{
+  transform:none!important;
+  filter:none!important;
+  backface-visibility:visible!important;
+  image-rendering:auto!important;
+  object-fit:contain!important;
+}
+.shot-image img.gallery-spin-in,
+.shot-image img.gallery-spin-out{animation:gallery-crisp-in .35s ease both!important}
