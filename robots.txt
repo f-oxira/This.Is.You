@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://f-oxira.github.io/This.Is.You/sitemap.xml
