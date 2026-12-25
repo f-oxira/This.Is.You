@@ -3,7 +3,6 @@
   const back = document.querySelector('#gallery-next');
   if (!front || !back) return;
   const caption = document.querySelector('#gallery-caption');
-  const progress = document.querySelector('#gallery-progress');
   const slides = [
     ['assets/gallery/01_profile_card.png', 'Player profile'],
     ['assets/gallery/02_names_and_pronouns.png', 'Names & pronouns'],
@@ -36,24 +35,13 @@
   }
   function start() {
     if (reducedMotion || document.hidden || timer) return;
-    if (progress) {
-      progress.classList.remove('run');
-      void progress.offsetWidth;
-      progress.classList.add('run');
-    }
     timer = window.setInterval(() => {
       advance();
-      if (progress) {
-        progress.classList.remove('run');
-        void progress.offsetWidth;
-        progress.classList.add('run');
-      }
-    }, 2600);
+    }, 2000);
   }
   function stop() {
     window.clearInterval(timer);
     timer = null;
-    if (progress) progress.classList.remove('run');
   }
   start();
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
