@@ -34,7 +34,7 @@
   .page-intro h1 { max-width: 100%; font-size: clamp(36px, 10vw, 54px); overflow-wrap: anywhere; }
   .page-intro p, .note { max-width: 100%; overflow-wrap: anywhere; }
   .detail-list { display: grid; grid-template-columns: minmax(0, 1fr) !important; width: 100%; gap: 10px; }
-  .detail, .content-page .detail { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 0; padding: 16px; overflow-wrap: anywhere; }
+  .detail, .content-page .detail { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 0; padding: 12px 13px; overflow-wrap: anywhere; }
   .detail h2, .detail p { max-width: 100%; overflow-wrap: anywhere; word-break: normal; }
   .detail p a, .page-intro a, .docs-main a { overflow-wrap: anywhere; }
   .actions, .page-cta, .page-cta .actions { min-width: 0; max-width: 100%; flex-wrap: wrap; }
@@ -42,13 +42,16 @@
   .page-cta { display: flex; flex-direction: column; align-items: stretch; }
   .page-cta .actions .button { flex: 1 1 150px; }
   .docs-layout { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 16px; }
-  .docs-sidebar {
-    position: static; display: flex; flex-wrap: nowrap; width: 100%; min-width: 0;
-    max-width: 100%; overflow-x: auto; overflow-y: hidden; white-space: nowrap;
-    padding: 0 0 10px; gap: 6px; scrollbar-width: none;
-  }
-  .docs-sidebar h2 { display: none; }
-  .docs-sidebar a { flex: 0 0 auto; white-space: nowrap; }
+  .docs-sidebar { position: static; display: block; width: 100%; min-width: 0; max-width: 100%; padding: 0; border: 0; overflow: visible; }
+  .docs-sidebar > h2, .docs-sidebar > a { display: none; }
+  .docs-menu { position: relative; width: 100%; }
+  .docs-menu summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; padding: 9px 12px; border: 1px solid #ffffff20; border-radius: 7px; background: #201728; color: #f5d8eb; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .docs-menu summary::-webkit-details-marker { display: none; }
+  .docs-menu summary::after { content: '+'; color: #f2a9d3; font-size: 17px; line-height: 1; }
+  .docs-menu[open] summary::after { content: '−'; }
+  .docs-menu-links { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px; padding: 8px 0 0; }
+  .docs-menu-links a { min-width: 0; padding: 8px 9px; border-radius: 5px; background: #ffffff08; color: #cbbbd1; font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+  .docs-menu-links a[aria-current='page'] { color: #fff; background: #f2a9d31c; }
   .docs-main { width: 100%; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
   .docs-main pre, pre, .code-block { max-width: 100%; overflow-x: auto; }
   code, kbd { overflow-wrap: anywhere; word-break: break-word; }
@@ -67,9 +70,9 @@
   .shot { padding: 0 !important; }
   .page { padding-block: 25px 30px; }
   .page-intro h1 { font-size: clamp(34px, 9.5vw, 48px); line-height: 1.04; }
-  .detail, .content-page .detail { padding: 14px; }
-  .detail h2, .content-page .detail h2 { font-size: 14px; }
-  .detail p, .content-page .detail p { font-size: 12px; line-height: 1.7; }
+  .detail, .content-page .detail { padding: 11px 12px; }
+  .detail h2, .content-page .detail h2 { font-size: 13px; margin-bottom: 4px; }
+  .detail p, .content-page .detail p { font-size: 11px; line-height: 1.55; }
   .button { flex: 1 1 135px; padding: 11px 12px; }
   .footer { padding-inline: 16px; }
 }
