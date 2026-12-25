@@ -54,3 +54,16 @@ main{width:min(1200px,calc(100% - 2 * clamp(22px,5.5vw,88px)));margin:auto}
 .page-intro .actions{margin-top:24px}
 @media(max-width:800px){.page{padding:38px 0}.page-intro{margin-bottom:26px}.detail-list{grid-template-columns:1fr;gap:10px}.detail{padding:19px}.detail:hover{padding-left:19px}}
 @media(max-width:520px){.page{padding:30px 0}.page-intro h1{max-width:14ch}.detail{padding:17px}.detail:hover{padding-left:17px}.detail h2{font-size:14px}.detail p{font-size:12px}}
+
+
+/* Homepage gallery: remove the dark letterbox frame and loading strip */
+.shot{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;overflow:visible!important}
+.shot:before{display:none!important}
+.shot-image{min-height:0!important;background:transparent!important;border-radius:12px!important;overflow:hidden}
+.shot-image img{width:100%;height:auto!important;max-height:none!important;object-fit:contain;transition:opacity .38s ease,transform .38s ease!important}
+.shot-image img.gallery-next{height:100%!important;object-fit:contain;opacity:0;transform:translateX(14px) scale(.99);transition:opacity .38s ease,transform .38s ease!important}
+.shot-image img.gallery-next.is-visible{opacity:1;transform:translateX(0) scale(1)}
+.shot-image img#gallery-image.is-hidden{opacity:0;transform:translateX(-14px) scale(.99)}
+.gallery-progress{display:none!important}
+@media(max-width:800px){.shot-image img{height:auto!important}}
+@media(max-width:520px){.shot{padding:0!important}.shot-image{min-height:0!important}.shot-label{padding:10px 2px 0}}
