@@ -1,4 +1,5 @@
 /* Interior-page mobile refinement. This file is linked only by non-Overview pages. */
+.mobile-site-nav { display: none; }
 @media screen and (max-width: 800px), screen and (max-height: 520px) and (pointer: coarse) {
   html, body { max-width: 100%; overflow-x: clip; }
   .site { width: 100%; max-width: 100%; overflow: clip; }
