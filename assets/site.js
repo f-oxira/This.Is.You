@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-confirm]').forEach(a=>a.addEventListener('click',e=>{if(!confirm('Open the This Is You project on CurseForge?'))e.preventDefault()}));
