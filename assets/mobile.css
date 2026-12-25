@@ -44,6 +44,7 @@
   .docs-layout { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 16px; }
   .docs-sidebar { position: static; display: block; width: 100%; min-width: 0; max-width: 100%; padding: 0; border: 0; overflow: visible; }
   .docs-sidebar > h2, .docs-sidebar > a { display: none; }
+  .docs-menu[hidden] { display: block; }
   .docs-menu { position: relative; width: 100%; }
   .docs-menu summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; padding: 9px 12px; border: 1px solid #ffffff20; border-radius: 7px; background: #201728; color: #f5d8eb; font-size: 12px; font-weight: 700; cursor: pointer; }
   .docs-menu summary::-webkit-details-marker { display: none; }
