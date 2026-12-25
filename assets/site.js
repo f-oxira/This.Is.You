@@ -1,6 +1,7 @@
 (() => {
-  const image = document.querySelector('#gallery-image');
-  if (!image) return;
+  const front = document.querySelector('#gallery-image');
+  const back = document.querySelector('#gallery-next');
+  if (!front || !back) return;
 
   const caption = document.querySelector('#gallery-caption');
   const progress = document.querySelector('#gallery-progress');
@@ -14,35 +15,49 @@
   ];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0;
-  let timer;
+  let timer = null;
+  let showingBack = false;
 
-  slides.slice(1).forEach(([src]) => { const preload = new Image(); preload.src = src; });
+  slides.forEach(([src]) => { const preload = new Image(); preload.src = src; });
 
-  function showNext() {
-    current = (current + 1) % slides.length;
-    image.classList.add('is-changing');
-    window.setTimeout(() => {
-      image.src = slides[current][0];
-      image.alt = slides[current][1] + ' in This Is You for Minecraft';
-      if (caption) caption.textContent = slides[current][1];
-      image.classList.remove('is-changing');
-    }, 280);
+  function advance() {
+    const next = (current + 1) % slides.length;
+    const incoming = showingBack ? front : back;
+    const outgoing = showingBack ? back : front;
+    const [src, label] = slides[next];
+    incoming.onload = () => {
+      incoming.alt = label + ' in This Is You for Minecraft';
+      incoming.classList.add('is-visible');
+      outgoing.classList.remove('is-visible');
+      current = next;
+      showingBack = !showingBack;
+      if (caption) caption.textContent = label;
+    };
+    incoming.src = src;
+    if (incoming.complete && incoming.naturalWidth) incoming.onload();
+  }
+
+  function start() {
+    if (reducedMotion || document.hidden || timer) return;
     if (progress) {
       progress.classList.remove('run');
       void progress.offsetWidth;
       progress.classList.add('run');
     }
-  }
-
-  if (!reducedMotion) {
-    if (progress) progress.classList.add('run');
-    timer = window.setInterval(showNext, 3800);
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) window.clearInterval(timer);
-      else {
-        window.clearInterval(timer);
-        timer = window.setInterval(showNext, 3800);
+    timer = window.setInterval(() => {
+      advance();
+      if (progress) {
+        progress.classList.remove('run');
+        void progress.offsetWidth;
+        progress.classList.add('run');
       }
-    });
+    }, 2600);
   }
+  function stop() {
+    window.clearInterval(timer);
+    timer = null;
+    if (progress) progress.classList.remove('run');
+  }
+  if (!reducedMotion) start();
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
 })();
