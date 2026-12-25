@@ -2,7 +2,6 @@
   const front = document.querySelector('#gallery-image');
   const back = document.querySelector('#gallery-next');
   if (!front || !back) return;
-
   const caption = document.querySelector('#gallery-caption');
   const progress = document.querySelector('#gallery-progress');
   const slides = [
@@ -14,29 +13,22 @@
     ['assets/gallery/08_settings.png', 'Your settings']
   ];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let current = 0;
-  let timer = null;
-  let showingBack = false;
-
+  let current = 0, timer = null, showingBack = false;
   slides.forEach(([src]) => { const preload = new Image(); preload.src = src; });
-
-  function advance() {
+  async function advance() {
     const next = (current + 1) % slides.length;
     const incoming = showingBack ? front : back;
     const outgoing = showingBack ? back : front;
     const [src, label] = slides[next];
-    incoming.onload = () => {
-      incoming.alt = label + ' in This Is You for Minecraft';
-      incoming.classList.add('is-visible');
-      outgoing.classList.remove('is-visible');
-      current = next;
-      showingBack = !showingBack;
-      if (caption) caption.textContent = label;
-    };
     incoming.src = src;
-    if (incoming.complete && incoming.naturalWidth) incoming.onload();
+    try { await incoming.decode(); } catch (_) { return; }
+    incoming.alt = label + ' in This Is You for Minecraft';
+    incoming.classList.add('is-visible');
+    outgoing.classList.remove('is-visible');
+    current = next;
+    showingBack = !showingBack;
+    if (caption) caption.textContent = label;
   }
-
   function start() {
     if (reducedMotion || document.hidden || timer) return;
     if (progress) {
@@ -58,6 +50,6 @@
     timer = null;
     if (progress) progress.classList.remove('run');
   }
-  if (!reducedMotion) start();
+  start();
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
 })();
