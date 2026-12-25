@@ -67,3 +67,24 @@ main{width:min(1200px,calc(100% - 2 * clamp(22px,5.5vw,88px)));margin:auto}
 .gallery-progress{display:none!important}
 @media(max-width:800px){.shot-image img{height:auto!important}}
 @media(max-width:520px){.shot{padding:0!important}.shot-image{min-height:0!important}.shot-label{padding:10px 2px 0}}
+
+
+/* Homepage gallery: dimensional 3D card spin between screenshots */
+.visual{perspective:1400px;perspective-origin:50% 48%}
+.shot{transform-style:preserve-3d;backface-visibility:hidden}
+.shot-image{perspective:1200px;transform-style:preserve-3d}
+.shot-image img{backface-visibility:hidden;transform-style:preserve-3d;will-change:transform,opacity}
+.shot-image img.gallery-spin-in{z-index:3!important;animation:gallery-spin-in .72s cubic-bezier(.2,.72,.2,1) both}
+.shot-image img.gallery-spin-out{z-index:2!important;animation:gallery-spin-out .72s cubic-bezier(.2,.72,.2,1) both}
+@keyframes gallery-spin-in{
+  0%{opacity:0;transform:perspective(900px) rotateY(-78deg) scale(.82) translateZ(-48px)}
+  55%{opacity:1}
+  100%{opacity:1;transform:perspective(900px) rotateY(0deg) scale(1) translateZ(0)}
+}
+@keyframes gallery-spin-out{
+  0%{opacity:1;transform:perspective(900px) rotateY(0deg) scale(1) translateZ(0)}
+  100%{opacity:0;transform:perspective(900px) rotateY(78deg) scale(.82) translateZ(-48px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .shot-image img.gallery-spin-in,.shot-image img.gallery-spin-out{animation:none!important}
+}
