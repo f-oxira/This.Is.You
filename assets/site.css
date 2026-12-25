@@ -29,3 +29,11 @@ main{width:min(1200px,calc(100% - 2 * clamp(22px,5.5vw,88px)));margin:auto}
 @media(prefers-reduced-motion:reduce){.shot-image img{transition:none!important}.gallery-progress{display:none}}
 
 .shot-image img#gallery-image.is-hidden{opacity:0}
+
+
+/* Definitive cleanup for all content pages */
+.detail{display:block!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+.detail .n,.detail [class*="number"],.detail [class*="step-number"]{display:none!important}
+.breadcrumb,.breadcrumbs,[aria-label="breadcrumb"],nav[aria-label="Breadcrumb"],.eyebrow,.overline,.page-kicker,.page-label,.section-label{display:none!important}
+.visual-stamp{display:none!important}
+@media(max-width:520px){.detail{display:block!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}}
