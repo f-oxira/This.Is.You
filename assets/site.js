@@ -22,6 +22,11 @@
     incoming.src = src;
     try { await incoming.decode(); } catch (_) { return; }
     incoming.alt = label + ' in This Is You for Minecraft';
+    incoming.classList.remove('gallery-spin-in', 'gallery-spin-out');
+    outgoing.classList.remove('gallery-spin-in', 'gallery-spin-out');
+    void incoming.offsetWidth;
+    incoming.classList.add('gallery-spin-in');
+    outgoing.classList.add('gallery-spin-out');
     if (incoming === back) {
       incoming.classList.add('is-visible');
       front.classList.add('is-hidden');
@@ -29,6 +34,10 @@
       incoming.classList.remove('is-hidden');
       back.classList.remove('is-visible');
     }
+    window.setTimeout(() => {
+      incoming.classList.remove('gallery-spin-in');
+      outgoing.classList.remove('gallery-spin-out');
+    }, 760);
     current = next;
     showingBack = !showingBack;
     if (caption) caption.textContent = label;
