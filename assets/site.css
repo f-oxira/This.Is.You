@@ -179,3 +179,46 @@ main{width:min(1200px,calc(100% - 2 * clamp(22px,5.5vw,88px)));margin:auto}
  .content-page .detail p{font-size:12px}
  .content-page .page-cta{padding:20px}
 }
+
+
+/* Image clarity pass: keep the screenshot pixels untransformed; keep depth on the frame. */
+.shot-image{
+  overflow:hidden!important;
+  transform:none!important;
+}
+.shot-image img{
+  display:block;
+  width:100%;
+  height:auto!important;
+  max-width:100%;
+  object-fit:contain!important;
+  image-rendering:auto;
+  filter:none!important;
+  transform:none!important;
+  backface-visibility:visible!important;
+  will-change:opacity!important;
+}
+.shot-image img.gallery-next{
+  transform:none!important;
+}
+.shot-image img#gallery-image.is-hidden{
+  transform:none!important;
+}
+.shot-image img.gallery-spin-in{
+  animation:gallery-crisp-in .48s ease both!important;
+}
+.shot-image img.gallery-spin-out{
+  animation:gallery-crisp-out .48s ease both!important;
+}
+@keyframes gallery-crisp-in{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes gallery-crisp-out{
+  from{opacity:1}
+  to{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .shot-image img.gallery-spin-in,
+  .shot-image img.gallery-spin-out{animation:none!important}
+}
