@@ -4,10 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17111f">
 <meta name="description" content="Show your names, pronouns and flags in Minecraft. Make a profile that feels like you.">
-<title>This Is You — Your identity, in Minecraft</title>
+<title>This Is You | Your identity in Minecraft</title>
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
 <div class="site">
@@ -18,22 +19,27 @@
 <a href="features/">Features</a>
 <a href="privacy/">Privacy</a>
 <a href="install/">Install</a>
-<a class="download" href="https://www.curseforge.com/minecraft/mc-mods/this-is-you" target="_blank" rel="noopener noreferrer">Get the mod ↗</a>
+<a class="download" href="https://www.curseforge.com/minecraft/mc-mods/this-is-you" target="_blank" rel="noopener noreferrer">Get the mod <span aria-hidden="true">↗</span></a>
 </nav>
 </header>
 <main class="home">
-<section>
-<div class="eyebrow">A Minecraft identity mod</div>
+<section class="hero-copy">
 <h1>Show up as <span>yourself.</span></h1>
 <p class="lede">Your names, pronouns, flags and all the little details that make you you. Bring them into Minecraft, and choose how much of yourself you share.</p>
 <div class="actions">
-<a class="button primary" href="https://www.curseforge.com/minecraft/mc-mods/this-is-you" target="_blank" rel="noopener noreferrer">Get the mod <span>↗</span></a>
-<a class="button secondary" href="features/">Explore features <span>→</span></a>
+<a class="button primary" href="https://www.curseforge.com/minecraft/mc-mods/this-is-you" target="_blank" rel="noopener noreferrer">Get the mod <span aria-hidden="true">↗</span></a>
+<a class="button secondary" href="features/">Explore features <span aria-hidden="true">→</span></a>
 </div>
 <div class="facts"><span><b>297</b> flags</span><span><b>6</b> languages</span><span>Client-side · Fabric</span></div>
 </section>
-<figure class="visual">
-<div class="shot"><img src="assets/gallery/01_profile_card.png" alt="An example This Is You player profile card in Minecraft"><figcaption class="shot-label"><span>Inside the game / Player profile</span><b>This Is You</b></figcaption></div>
+<figure class="visual" aria-label="Screenshots of This Is You in Minecraft">
+<div class="visual-glow"></div>
+<div class="shot">
+<div class="shot-image"><img id="gallery-image" src="assets/gallery/01_profile_card.png" alt="An example This Is You player profile card in Minecraft"></div>
+<figcaption class="shot-label"><span id="gallery-caption">Player profile</span><b>This Is You</b></figcaption>
+<div class="gallery-progress" aria-hidden="true"><span id="gallery-progress"></span></div>
+</div>
+<div class="visual-stamp">MADE TO BE YOURS <span>✳</span></div>
 </figure>
 </main>
 <footer class="footer"><span>© 2026 This Is You · Made by Foxira</span><div class="footer-links"><a href="https://github.com/f-oxira/This-Is-You" target="_blank" rel="noopener noreferrer">Source</a><a href="https://discord.gg/dmHM8psVQA" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.curseforge.com/minecraft/mc-mods/this-is-you" target="_blank" rel="noopener noreferrer">CurseForge</a></div></footer>
