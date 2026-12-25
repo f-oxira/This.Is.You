@@ -1,67 +1,151 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100d1c">
-<meta name="description" content="This Is You — a Minecraft mod for names, pronouns, flags, profile cards, pride cosmetics and personas. Show up as yourself.">
-<title>This Is You — Show up as yourself</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171714">
+<meta name="description" content="This Is You — a Minecraft identity mod. Your names, pronouns, flags and profile, on your terms.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<title>This Is You — Be known as yourself</title>
 <style>
-:root{--bg:#100d1c;--panel:#191529;--panel2:#211b32;--text:#f7f3ff;--muted:#b6adc9;--purple:#b69cff;--pink:#f2a8dc;--line:rgba(226,211,255,.13);--max:1180px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.6;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:rgba(16,13,28,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font:800 18px Manrope,sans-serif;letter-spacing:-.6px}.brand img{width:38px;height:38px;object-fit:contain}.brand span{color:var(--purple)}.navlinks{display:flex;align-items:center;gap:30px;color:#c6bdd6;font-size:13px;font-weight:600}.navlinks a:hover{color:#fff}.navcta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:13px 19px;font-size:13px;font-weight:700;transition:.2s ease}.navcta,.btn.primary{background:linear-gradient(115deg,#c0a6ff,#e7a9df);color:#21172e;box-shadow:0 8px 30px #b69cff25}.navcta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.secondary{border:1px solid #c9b6ec4a;background:#ffffff08;color:#f8f3ff}.hero{position:relative;padding:100px 0 82px;overflow:hidden}.hero:before{content:"";position:absolute;width:700px;height:600px;right:-180px;top:-180px;background:radial-gradient(ellipse,#9875e92b,transparent 68%);pointer-events:none}.hero:after{content:"";position:absolute;width:450px;height:450px;left:-260px;bottom:-300px;background:radial-gradient(ellipse,#e99fdc19,transparent 70%);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid #c7aaff35;background:#b69cff0c;border-radius:99px;color:#d4c2ff;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#c5a8ff;box-shadow:0 0 12px #c5a8ff}.hero h1{font:800 clamp(48px,6vw,78px)/1.04 Manrope,sans-serif;letter-spacing:-4px;margin:25px 0 20px}.hero h1 em{font-style:normal;background:linear-gradient(100deg,#c1a6ff 10%,#f1b0df 85%);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:17px;line-height:1.8;color:#c2b9d0;max-width:510px;margin:0 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}.micro{margin-top:24px;color:#827992;font-size:11px;letter-spacing:.2px}.showcase{position:relative}.showcase-frame{padding:12px;border-radius:22px;background:linear-gradient(135deg,#d3bdff44,#e7a6d633);box-shadow:0 35px 100px #0008;transform:rotate(1.5deg)}.showcase-frame img{display:block;width:100%;border-radius:13px}.float-note{position:absolute;bottom:-24px;left:-30px;padding:14px 17px;border:1px solid #ffffff20;border-radius:14px;background:#211a32ed;box-shadow:0 15px 40px #0006;font-size:12px;color:#e9e1f5}.float-note b{display:block;font:700 13px Manrope;margin-bottom:3px}.float-note span{color:#b9accb}.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#ffffff04}.stats-row{display:grid;grid-template-columns:repeat(4,1fr);padding:23px 0}.stat{padding:2px 24px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat strong{display:block;font:800 23px Manrope;color:#e9dcff;letter-spacing:-1px}.stat span{font-size:11px;color:#948aa4}.section{padding:100px 0}.section-head{max-width:650px;margin-bottom:42px}.kicker{color:#c2aaff;text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:800}.section h2{font:800 clamp(34px,4vw,49px)/1.12 Manrope;letter-spacing:-2px;margin:12px 0}.section-head p{color:var(--muted);font-size:15px;line-height:1.8;margin:12px 0 0}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:25px;border-radius:17px;border:1px solid var(--line);background:linear-gradient(145deg,#211b31,#171323);min-height:190px;transition:.25s}.feature:hover{transform:translateY(-4px);border-color:#b69cff66}.feature-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:#b69cff18;color:#d3bfff;font-size:19px;margin-bottom:19px}.feature h3{font:700 16px Manrope;margin:0 0 8px}.feature p{font-size:13px;line-height:1.7;color:#a99fb8;margin:0}.gallery-section{background:linear-gradient(180deg,transparent,#1a1528 20%,#1a1528 80%,transparent)}.gallery-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:15px}.shot{border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#211b32}.shot img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;transition:transform .45s}.shot:hover img{transform:scale(1.035)}.shot figcaption{padding:14px 16px;font:700 13px Manrope}.shot figcaption span{display:block;font:400 11px "DM Sans";color:#9f95ae;margin-top:4px}.shot:first-child{grid-row:span 2}.shot:first-child img{height:calc(100% - 56px);aspect-ratio:auto;object-fit:cover}.privacy{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.privacy-card{padding:30px;border-radius:20px;border:1px solid #c6aaff2b;background:linear-gradient(145deg,#241d37,#191426);box-shadow:0 25px 70px #0004}.privacy-row{display:flex;align-items:center;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--line);font-size:13px}.privacy-row:last-child{border:0}.privacy-row small{color:#988da8}.pills{display:flex;gap:5px}.pill{padding:5px 8px;border-radius:7px;background:#ffffff0a;color:#a99fb8;font-size:9px}.pill.active{background:#b69cff24;color:#ddcaff}.privacy-copy p{color:#b6adc9;font-size:14px;line-height:1.85}.privacy-copy ul{padding:0;list-style:none;margin:22px 0}.privacy-copy li{margin:12px 0;color:#d9d1e4;font-size:13px}.privacy-copy li:before{content:"✓";color:#c3a9ff;margin-right:10px;font-weight:800}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{padding:24px;border-top:1px solid #b69cff6b;background:linear-gradient(180deg,#b69cff0c,transparent);border-radius:0 0 15px 15px}.step-no{font:800 12px Manrope;color:#c2aaff;letter-spacing:1px}.step h3{font:700 17px Manrope;margin:14px 0 8px}.step p{font-size:13px;color:#a99fb8;line-height:1.75;margin:0}.keys{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.key{padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:#c8bed5;font-size:11px}.key b{color:#fff;font:800 12px Manrope;margin-right:7px}.cta{padding:66px 30px;text-align:center;border-radius:24px;border:1px solid #d2baff2b;background:radial-gradient(ellipse at 50% 0%,#b69cff24,transparent 65%),#1c172b}.cta h2{margin:0 auto 12px;max-width:650px}.cta p{color:#b4a9c3;font-size:14px;margin:0 auto 25px}.footer{padding:36px 0;border-top:1px solid var(--line);color:#8f859d;font-size:11px}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-links{display:flex;gap:20px}.footer a:hover{color:#fff}.menu-toggle{display:none;background:none;border:0;color:#fff;font-size:22px}
-@media(max-width:850px){.hero-grid,.privacy{grid-template-columns:1fr;gap:48px}.hero{padding:75px 0}.showcase{max-width:600px;margin:auto}.features{grid-template-columns:repeat(2,1fr)}.gallery-grid{grid-template-columns:1fr 1fr}.shot:first-child{grid-row:auto}.shot:first-child img{height:auto;aspect-ratio:16/9}.stats-row{grid-template-columns:repeat(2,1fr);gap:18px}.stat:nth-child(2){border:0}.how{grid-template-columns:1fr}.navlinks{gap:16px}}
-@media(max-width:600px){.wrap{width:min(100% - 32px,var(--max))}.nav{height:66px}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;padding:20px 24px 24px;background:#171323;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.navcta{display:none}.menu-toggle{display:block}.hero h1{letter-spacing:-2.5px}.hero{padding:60px 0}.lead{font-size:15px}.float-note{left:-5px;bottom:-34px}.section{padding:72px 0}.features{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr}.stats-row{padding:18px 0}.stat{padding-left:12px}.stat:first-child{padding-left:0}.footer-row{align-items:flex-start;flex-direction:column}.privacy-card{padding:20px}.pills{gap:3px}.pill{padding:4px 6px}}
+:root{--ink:#171714;--paper:#eeeade;--muted:#77766d;--line:#c9c5b8;--red:#ed5638;--blue:#2949a5;--acid:#d6ef68;--mono:"Courier New",monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:var(--ink);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.screen{height:100vh;height:100dvh;width:100vw;min-height:440px;background:var(--paper);display:grid;grid-template-rows:58px minmax(0,1fr) 62px;overflow:hidden;position:relative}
+.mast{display:flex;align-items:center;justify-content:space-between;padding:0 34px;border-bottom:1px solid var(--line);font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:11px;font:700 14px Arial,sans-serif;letter-spacing:-.04em;text-transform:none}
+.brand img{width:27px;height:27px;object-fit:contain;filter:grayscale(1) contrast(1.5)}
+.brand b{font-weight:400;color:var(--red)}
+.mast-right{display:flex;align-items:center;gap:22px;color:#66645b}
+.mast-right .edition{color:var(--red)}
+.stage{min-height:0;display:grid;grid-template-columns:minmax(340px,.92fr) minmax(420px,1.08fr);padding:0 34px;gap:34px;position:relative}
+.copy{min-height:0;display:flex;flex-direction:column;justify-content:space-between;padding:34px 0 24px;position:relative;z-index:2}
+.overline{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px}
+.overline:before{content:"";width:26px;height:1px;background:var(--red)}
+h1{font:normal clamp(58px,7.6vw,116px)/.82 var(--serif);letter-spacing:-.075em;margin:27px 0 20px;max-width:650px}
+h1 span{display:block}
+h1 .outline{color:transparent;-webkit-text-stroke:1.5px var(--ink);padding-left:10%}
+h1 .red{color:var(--red);padding-left:23%}
+.intro{font:15px/1.55 Arial,sans-serif;max-width:340px;margin:0 0 20px 3px;color:#55544d}
+.primary-actions{display:flex;align-items:center;gap:18px;margin-left:3px}
+.download{display:inline-flex;align-items:center;gap:13px;background:var(--red);color:#fff;padding:14px 17px;font:700 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;transition:background .2s,transform .2s}
+.download:hover{background:var(--blue);transform:translateY(-2px)}
+.discord{font:11px var(--mono);text-transform:uppercase;border-bottom:1px solid var(--ink);padding:8px 0}
+.smallprint{font:10px/1.5 var(--mono);color:#77766d;text-transform:uppercase;letter-spacing:.04em;margin-top:20px}
+.visual{min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:28px 0 38px 14px}
+.visual:before{content:"";position:absolute;inset:6% 0 8% 7%;background:var(--acid);clip-path:polygon(12% 0,100% 0,100% 86%,88% 100%,0 100%,0 14%)}
+.visual:after{content:"T I Y";position:absolute;right:8px;top:10px;writing-mode:vertical-rl;font:10px var(--mono);letter-spacing:.25em;color:var(--red)}
+.image-wrap{position:relative;z-index:1;width:min(100%,690px);max-height:100%;background:#1b1721;padding:9px;box-shadow:13px 13px 0 var(--ink);transform:rotate(-1.4deg)}
+.image-wrap img{width:100%;height:auto;max-height:calc(100dvh - 220px);object-fit:contain;display:block}
+.image-label{position:absolute;z-index:2;left:-19px;bottom:5%;background:var(--paper);border:1px solid var(--ink);padding:10px 13px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.05em;transform:rotate(-2deg)}
+.image-label strong{color:var(--red);font-weight:400}
+.image-index{position:absolute;right:0;bottom:17px;font:10px var(--mono);color:#77766d}
+.info-panel{position:absolute;z-index:5;left:34px;right:34px;bottom:0;top:0;background:var(--blue);color:#fff;display:none;padding:clamp(24px,4vw,58px);grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center}
+.info-panel.open{display:grid}
+.panel-kicker{font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--acid)}
+.panel-title{font:normal clamp(42px,5vw,76px)/.9 var(--serif);letter-spacing:-.06em;margin:18px 0}
+.panel-copy{font:14px/1.65 Arial,sans-serif;max-width:500px;color:#e1e6f5}
+.panel-list{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff50}
+.panel-list li{padding:12px 0;border-bottom:1px solid #ffffff50;font:12px/1.45 var(--mono);display:flex;gap:14px}
+.panel-list b{color:var(--acid);font-weight:400;min-width:24px}
+.close-panel{position:absolute;right:20px;top:17px;border:0;background:none;color:#fff;font:11px var(--mono);text-transform:uppercase;cursor:pointer;padding:10px}
+.close-panel:hover{color:var(--acid)}
+.rail{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;gap:20px;min-width:0}
+.tabs{display:flex;align-items:center;gap:clamp(12px,2.6vw,38px);height:100%}
+.tab{height:100%;border:0;border-bottom:3px solid transparent;background:none;padding:3px 0 0;color:#77766d;font:11px var(--mono);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+.tab:hover,.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
+.tab span{color:var(--red);margin-right:7px}
+.rail-end{font:10px var(--mono);color:#77766d;text-transform:uppercase;white-space:nowrap}
+.rail-end a{color:var(--blue);border-bottom:1px solid var(--blue)}
+@media(max-width:760px){
+.screen{grid-template-rows:48px minmax(0,1fr) 58px;min-height:420px}
+.mast{padding:0 16px;font-size:9px}.mast-right{gap:9px}.mast-right .edition{display:none}
+.stage{grid-template-columns:1fr;padding:0 18px;gap:0}
+.copy{padding:22px 0 10px;justify-content:flex-start}
+h1{font-size:clamp(52px,13vw,82px);margin:18px 0 13px}
+.intro{font-size:12px;max-width:300px;margin-bottom:12px}
+.primary-actions{gap:12px}.download{padding:11px 12px;font-size:9px}.discord{font-size:9px}
+.smallprint{font-size:8px;margin-top:12px}
+.visual{position:absolute;right:14px;bottom:78px;width:48%;height:38%;padding:0;opacity:.97}
+.visual:before{inset:7% 0 5% 8%}
+.image-wrap{padding:5px;box-shadow:6px 6px 0 var(--ink)}
+.image-wrap img{max-height:30dvh}
+.image-label{left:-9px;bottom:3%;font-size:7px;padding:6px}
+.image-index{display:none}
+.rail{padding:0 14px;gap:8px}.tabs{gap:clamp(9px,2.8vw,18px);overflow:visible}
+.tab{font-size:9px}.tab span{margin-right:3px}
+.rail-end{font-size:8px}.info-panel{left:12px;right:12px;padding:28px 20px;grid-template-columns:1fr;gap:12px;overflow:hidden}
+.panel-title{font-size:42px;margin:9px 0}.panel-copy{font-size:12px}.panel-list li{padding:7px 0;font-size:10px}
+}
+@media(max-width:390px){
+.mast-right{display:none}.copy{padding-top:17px}h1{font-size:49px}.intro{max-width:260px}
+.visual{width:43%;right:12px;bottom:72px;height:32%}
+.tab{font-size:8px}.tabs{gap:8px}.rail-end{display:none}
+}
+@media(max-height:560px) and (min-width:761px){
+.screen{grid-template-rows:44px minmax(0,1fr) 48px}.mast{padding:0 22px}
+.stage{padding:0 22px;gap:18px}.copy{padding:17px 0 12px}
+h1{font-size:clamp(48px,7vw,76px);margin:14px 0}
+.intro{font-size:12px;margin-bottom:10px}.smallprint{margin-top:9px}
+.visual{padding:14px 0 18px 10px}.image-wrap img{max-height:calc(100dvh - 145px)}
+.rail{padding:0 22px}
+}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="wrap nav">
-<a class="brand" href="#"><img src="assets/logo.png" alt=""><span>this</span> is you</a>
-<nav class="navlinks" id="navlinks"><a href="#features">Features</a><a href="#gallery">In-game</a><a href="#privacy">Privacy</a><a href="#getting-started">Getting started</a></nav>
-<a class="navcta" href="https://www.curseforge.com/minecraft/mc-mods/this-is-you" target="_blank" rel="noreferrer">Get the mod ↗</a>
-<button class="menu-toggle" aria-label="Open navigation" id="menuToggle">☰</button>
-</div></header>
-<main>
-<section class="hero"><div class="wrap hero-grid">
-<div><div class="eyebrow"><i class="dot"></i> A Minecraft identity mod</div>
-<h1>Your world.<br>Your name.<br><em>Yourself.</em></h1>
-<p class="lead">A little space to be more you in Minecraft. Share your names, pronouns, flags and the details that matter — right where you play.</p>
-<div class="actions"><a class="btn primary" href="https://www.curseforge.com/minecraft/mc-mods/this-is-you" target="_blank" rel="noreferrer">Explore on CurseForge <span>↗</span></a><a class="btn secondary" href="#features">See what it does <span>↓</span></a></div>
-<div class="micro">CLIENT-SIDE · FABRIC · MINECRAFT 26.2</div>
+<div class="screen">
+<header class="mast">
+<a class="brand" href="#" aria-label="This Is You home"><img src="assets/logo.png" alt=""><span>this <b>is</b> you</span></a>
+<div class="mast-right"><span>Fabric / Java Edition</span><span class="edition">An identity mod · No. 001</span></div>
+</header>
+<main class="stage">
+<section class="copy">
+<div>
+<div class="overline">A different kind of Minecraft mod</div>
+<h1><span>Your world.</span><span class="outline">Your name.</span><span class="red">Yourself.</span></h1>
+<p class="intro">Names, pronouns, flags and the little details that make you you. Bring them into the world you play in — and decide what you share.</p>
+<div class="primary-actions">
+<a class="download" href="https://www.curseforge.com/minecraft/mc-mods/this-is-you" target="_blank" rel="noreferrer">Get the mod <span>↗</span></a>
+<a class="discord" href="https://discord.gg/dmHM8psVQA" target="_blank" rel="noreferrer">Community ↗</a>
 </div>
-<div class="showcase"><div class="showcase-frame"><img src="assets/gallery/01_profile_card.png" alt="This Is You in-game player profile card"></div><div class="float-note"><b>Made to feel like you.</b><span>Personalise it. Share on your terms.</span></div></div>
-</div></section>
-<div class="stats"><div class="wrap stats-row"><div class="stat"><strong>297</strong><span>PRIDE, COUNTRY & REGION FLAGS</span></div><div class="stat"><strong>5 ways</strong><span>TO EXPRESS HOW A NAME FEELS</span></div><div class="stat"><strong>6</strong><span>LANGUAGES AVAILABLE</span></div><div class="stat"><strong>1 key</strong><span>TO OPEN A PLAYER CARD</span></div></div></div>
-<section class="section" id="features"><div class="wrap"><div class="section-head"><div class="kicker">Make it yours</div><h2>More than a name above your head.</h2><p>Build a profile that feels right, then let it show up naturally throughout your Minecraft experience.</p></div>
-<div class="features">
-<article class="feature"><div class="feature-icon">✳</div><h3>Your profile, your words</h3><p>Add names, pronouns, a tagline, mood, bio, interests, birthday and links. Choose how you feel about each name and pronoun set.</p></article>
-<article class="feature"><div class="feature-icon">⚑</div><h3>297 flags, and your own</h3><p>Choose from pride, country and region flags — or make a custom flag with the in-game flag maker.</p></article>
-<article class="feature"><div class="feature-icon">▣</div><h3>Profile cards</h3><p>Look at a player and press I. See the parts of their profile they have chosen to share, with a full profile card.</p></article>
-<article class="feature"><div class="feature-icon">✧</div><h3>Make it look like you</h3><p>Personalise name, pronoun and tagline colours, gradients, name effects and card themes.</p></article>
-<article class="feature"><div class="feature-icon">♡</div><h3>Cosmetics & community</h3><p>Wear pride capes and identity tags, make friends, leave approved guestbook notes and collect special role cosmetics.</p></article>
-<article class="feature"><div class="feature-icon">⌘</div><h3>Personas for every server</h3><p>Keep separate profiles for different places you play. Switch the version of you that you want to share.</p></article>
-</div></div></section>
-<section class="section gallery-section" id="gallery"><div class="wrap"><div class="section-head"><div class="kicker">A closer look</div><h2>See it in your game.</h2><p>Real in-game screens from This Is You. Every panel is built to keep your profile easy to explore and personalise.</p></div>
-<div class="gallery-grid">
-<figure class="shot"><img src="assets/gallery/01_profile_card.png" alt="Player profile card"><figcaption>Player profile cards<span>See the details someone chooses to share.</span></figcaption></figure>
-<figure class="shot"><img src="assets/gallery/02_names_and_pronouns.png" alt="Names and pronouns editor"><figcaption>Names & pronouns<span>Set your preferences, your way.</span></figcaption></figure>
-<figure class="shot"><img src="assets/gallery/03_flags.png" alt="Flag picker"><figcaption>Find your flags<span>Pick from 297 flags or create your own.</span></figcaption></figure>
-<figure class="shot"><img src="assets/gallery/04_style.png" alt="Style customisation"><figcaption>Your own style<span>Colours, gradients and effects.</span></figcaption></figure>
-<figure class="shot"><img src="assets/gallery/06_pride_capes.png" alt="Pride capes"><figcaption>Pride cosmetics<span>Let your style travel with you.</span></figcaption></figure>
-<figure class="shot"><img src="assets/gallery/08_settings.png" alt="Settings screen"><figcaption>Settings that fit<span>Shape the experience around you.</span></figcaption></figure>
-</div></div></section>
-<section class="section" id="privacy"><div class="wrap privacy">
-<div class="privacy-copy"><div class="kicker">Your profile. Your call.</div><h2>Share what you want.<br>Keep the rest yours.</h2><p>Not everyone wants to share everything — and you shouldn't have to. This Is You gives you control over what appears on your profile, down to individual details.</p><ul><li>Set each field to everyone, friends or nobody</li><li>Hide your entire profile whenever you want</li><li>Only your account can save changes to your online profile</li><li>Delete your profile data from the in-game settings</li></ul></div>
-<div class="privacy-card"><div class="privacy-row"><div><b>Names</b><br><small>What people call you</small></div><div class="pills"><span class="pill">Nobody</span><span class="pill active">Everyone</span></div></div><div class="privacy-row"><div><b>Pronouns</b><br><small>How to refer to you</small></div><div class="pills"><span class="pill">Nobody</span><span class="pill active">Everyone</span></div></div><div class="privacy-row"><div><b>Birthday</b><br><small>Month and day only</small></div><div class="pills"><span class="pill active">Friends</span><span class="pill">Everyone</span></div></div><div class="privacy-row"><div><b>Bio</b><br><small>A little about you</small></div><div class="pills"><span class="pill">Nobody</span><span class="pill active">Friends</span></div></div><div class="privacy-row"><div><b>Whole profile</b><br><small>Visibility control</small></div><div class="pills"><span class="pill active">Visible</span><span class="pill">Hidden</span></div></div></div>
-</div></section>
-<section class="section" id="getting-started"><div class="wrap"><div class="section-head"><div class="kicker">Getting started</div><h2>Three keys. A whole lot more you.</h2><p>Install the mod, set up your profile and start showing up as yourself.</p></div>
-<div class="how"><article class="step"><div class="step-no">01 / INSTALL</div><h3>Add it to Minecraft</h3><p>Install This Is You for Fabric, along with Fabric API. It's client-side, so your server doesn't need to install anything.</p></article><article class="step"><div class="step-no">02 / PERSONALISE</div><h3>Make your profile</h3><p>Open the menu, add the details you want and choose exactly who can see each part.</p></article><article class="step"><div class="step-no">03 / CONNECT</div><h3>See it in the world</h3><p>Other players with This Is You can see your profile in the player list, chat and above your character.</p></article></div>
-<div class="keys"><span class="key"><b>N</b> Open menu</span><span class="key"><b>I</b> View player card</span><span class="key"><b>J</b> Personas</span></div>
-</div></section>
-<section class="section"><div class="wrap"><div class="cta"><div class="kicker">Ready when you are</div><h2>There's room for every version of you.</h2><p>Make your profile. Pick your details. Show up as yourself.</p><div class="actions" style="justify-content:center"><a class="btn primary" href="https://www.curseforge.com/minecraft/mc-mods/this-is-you" target="_blank" rel="noreferrer">Get This Is You ↗</a><a class="btn secondary" href="https://discord.gg/dmHM8psVQA" target="_blank" rel="noreferrer">Join the community ↗</a></div></div></div></section>
+<div class="smallprint">Client-side · Fabric · Minecraft 26.2<br>297 flags / Custom profiles / Personas</div>
+</div>
+</section>
+<section class="visual" aria-label="In-game screenshot">
+<div class="image-wrap"><img src="assets/gallery/01_profile_card.png" alt="This Is You player profile card shown in Minecraft"></div>
+<div class="image-label">In-game / <strong>Profile 001</strong></div>
+<div class="image-index">FIG. 01 — PLAYER CARD</div>
+</section>
+<section class="info-panel" id="infoPanel" aria-live="polite">
+<button class="close-panel" id="closePanel" type="button">Close ×</button>
+<div><div class="panel-kicker" id="panelKicker">Field notes / 01</div><h2 class="panel-title" id="panelTitle">A profile<br>that fits.</h2><p class="panel-copy" id="panelCopy">Your identity is not one-size-fits-all. Build a profile from the details you choose, then let it appear naturally in your game.</p></div>
+<ul class="panel-list" id="panelList"></ul>
+</section>
 </main>
-<footer class="footer"><div class="wrap footer-row"><div>© 2026 This Is You · Made with care by Foxira</div><div class="footer-links"><a href="https://www.curseforge.com/minecraft/mc-mods/this-is-you">CurseForge</a><a href="https://github.com/f-oxira/This-Is-You">GitHub</a><a href="https://discord.gg/dmHM8psVQA">Discord</a><a href="https://www.curseforge.com/minecraft/mc-mods/this-is-you">Support</a></div></div></footer>
+<footer class="rail">
+<nav class="tabs" aria-label="Explore This Is You">
+<button class="tab" type="button" data-panel="features" aria-selected="false"><span>01</span>Features</button>
+<button class="tab" type="button" data-panel="privacy" aria-selected="false"><span>02</span>Privacy</button>
+<button class="tab" type="button" data-panel="install" aria-selected="false"><span>03</span>Install</button>
+</nav>
+<div class="rail-end">Made by Foxira · <a href="https://github.com/f-oxira/This-Is-You" target="_blank" rel="noreferrer">Source ↗</a></div>
+</footer>
+</div>
 <script>
-const toggle=document.getElementById('menuToggle'),links=document.getElementById('navlinks');toggle.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+const content={
+features:{kicker:"Field notes / 01 — What's inside",title:"A profile<br>that fits.",copy:"Not just a name tag. A set of tools for showing more of who you are, with enough room to make it yours.",items:[["01","Names, pronouns and preference statuses"],["02","297 flags plus a custom flag maker"],["03","Profile cards, chat previews and player list"],["04","Colours, gradients, effects and card themes"],["05","Server personas, moods, friends and guestbook"],["06","Pride capes, identity tags and role cosmetics"]]},
+privacy:{kicker:"Field notes / 02 — Your boundaries",title:"You choose<br>what shows.",copy:"Share as much or as little as you want. Visibility is controlled by you, not assumed by the mod.",items:[["01","Set each field to everyone, friends or nobody"],["02","Hide your entire profile"],["03","Birthday shows month and day — never the year"],["04","Delete your profile data from settings"],["05","Online profile changes are account-validated"]]},
+install:{kicker:"Field notes / 03 — Getting started",title:"Three steps.<br>That's it.",copy:"This Is You runs client-side. Your server does not need the mod installed, but other players need it to see your profile.",items:[["01","Minecraft Java Edition 26.2"],["02","Fabric Loader 0.18.4+ and Fabric API"],["03","Install the mod, open the menu with N"],["04","Press I to view a player card"],["05","Press J to manage personas"]]}
+};
+const panel=document.getElementById("infoPanel"),tabs=[...document.querySelectorAll(".tab")];
+function closePanel(){panel.classList.remove("open");tabs.forEach(t=>t.setAttribute("aria-selected","false"))}
+tabs.forEach(tab=>tab.addEventListener("click",()=>{const key=tab.dataset.panel,data=content[key];document.getElementById("panelKicker").textContent=data.kicker;document.getElementById("panelTitle").innerHTML=data.title;document.getElementById("panelCopy").textContent=data.copy;document.getElementById("panelList").innerHTML=data.items.map(item=>"<li><b>"+item[0]+"</b><span>"+item[1]+"</span></li>").join("");panel.classList.add("open");tabs.forEach(t=>t.setAttribute("aria-selected",String(t===tab)))}));
+document.getElementById("closePanel").addEventListener("click",closePanel);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePanel()});
 </script>
-</body></html>
+</body>
+</html>
