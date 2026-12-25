@@ -1,0 +1,83 @@
+/* Dedicated phone layout. Loaded only on narrow viewports; desktop styles remain untouched. */
+@media screen and (max-width: 800px) {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { width: 100%; max-width: 100%; overflow-x: clip; }
+  body { width: 100%; max-width: 100%; min-width: 0; overflow-x: clip; }
+  .site { width: 100%; max-width: 100%; min-width: 0; overflow: clip; }
+  .header, .footer, main, .page, .home, .content-page,
+  .page-intro, .detail-list, .detail, .docs-layout, .docs-main,
+  .page-cta, .install-requirements, .install-steps {
+    min-width: 0; max-width: 100%;
+  }
+  main { width: auto; margin-inline: 22px; }
+  .header { width: 100%; padding: 12px 18px 8px; gap: 10px; }
+  .brand { max-width: 100%; min-width: 0; }
+  .nav {
+    width: 100%; max-width: 100%; min-width: 0;
+    display: flex; flex-wrap: nowrap; justify-content: flex-start;
+    gap: 16px; overflow-x: auto; overflow-y: hidden;
+    white-space: nowrap; overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar, .docs-sidebar::-webkit-scrollbar { display: none; }
+  .nav a { flex: 0 0 auto; white-space: nowrap; }
+  .nav .download { flex: 0 0 auto; }
+  .home { display: flex; flex-direction: column; align-items: stretch; gap: 24px; padding: 32px 0; }
+  .hero-copy, .visual { width: 100%; min-width: 0; max-width: 100%; }
+  .hero-copy h1 { max-width: 100%; font-size: clamp(42px, 11.5vw, 64px); overflow-wrap: anywhere; }
+  .lede { max-width: 100%; overflow-wrap: anywhere; }
+  .visual { padding-inline: 0; }
+  .shot, .shot-image { width: 100%; max-width: 100%; min-width: 0; }
+  .shot-image img { display: block; width: 100%; max-width: 100%; height: auto !important; }
+  .page { display: block; width: 100%; padding: 30px 0 36px; }
+  .page-intro { width: 100%; max-width: 100%; min-width: 0; }
+  .page-intro h1 { max-width: 100%; font-size: clamp(36px, 10vw, 54px); overflow-wrap: anywhere; }
+  .page-intro p, .note { max-width: 100%; overflow-wrap: anywhere; }
+  .detail-list { display: grid; grid-template-columns: minmax(0, 1fr) !important; width: 100%; gap: 10px; }
+  .detail, .content-page .detail { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 0; padding: 16px; overflow-wrap: anywhere; }
+  .detail h2, .detail p { max-width: 100%; overflow-wrap: anywhere; word-break: normal; }
+  .detail p a, .page-intro a, .docs-main a { overflow-wrap: anywhere; }
+  .actions, .page-cta, .page-cta .actions { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+  .button { min-width: 0; max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; }
+  .page-cta { display: flex; flex-direction: column; align-items: stretch; }
+  .page-cta .actions .button { flex: 1 1 150px; }
+  .docs-layout { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 16px; }
+  .docs-sidebar {
+    position: static; display: flex; flex-wrap: nowrap; width: 100%; min-width: 0;
+    max-width: 100%; overflow-x: auto; overflow-y: hidden; white-space: nowrap;
+    padding: 0 0 10px; gap: 6px; scrollbar-width: none;
+  }
+  .docs-sidebar h2 { display: none; }
+  .docs-sidebar a { flex: 0 0 auto; white-space: nowrap; }
+  .docs-main { width: 100%; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .docs-main pre, pre, .code-block { max-width: 100%; overflow-x: auto; }
+  code, kbd { overflow-wrap: anywhere; word-break: break-word; }
+  img, video, iframe, svg { max-width: 100%; }
+  table { display: block; width: 100%; max-width: 100%; overflow-x: auto; }
+  .footer { width: 100%; min-width: 0; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px 16px; }
+  .footer > *, .footer-links { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+}
+@media screen and (max-width: 520px) {
+  main { margin-inline: 18px; }
+  .header { padding-inline: 16px; }
+  .home { padding-block: 26px 30px; }
+  .hero-copy h1 { font-size: clamp(39px, 11vw, 54px); line-height: 1; }
+  .lede { font-size: 13px; line-height: 1.7; }
+  .facts { flex-wrap: wrap; gap: 10px 14px; }
+  .shot { padding: 0 !important; }
+  .page { padding-block: 25px 30px; }
+  .page-intro h1 { font-size: clamp(34px, 9.5vw, 48px); line-height: 1.04; }
+  .detail, .content-page .detail { padding: 14px; }
+  .detail h2, .content-page .detail h2 { font-size: 14px; }
+  .detail p, .content-page .detail p { font-size: 12px; line-height: 1.7; }
+  .button { flex: 1 1 135px; padding: 11px 12px; }
+  .footer { padding-inline: 16px; }
+}
+@media screen and (max-width: 360px) {
+  main { margin-inline: 15px; }
+  .header { padding-inline: 14px; }
+  .nav { gap: 13px; }
+  .hero-copy h1 { font-size: 38px; }
+  .button { flex-basis: 100%; }
+  .footer { padding-inline: 14px; }
+}
