@@ -23,8 +23,13 @@
     incoming.src = src;
     try { await incoming.decode(); } catch (_) { return; }
     incoming.alt = label + ' in This Is You for Minecraft';
-    incoming.classList.add('is-visible');
-    outgoing.classList.remove('is-visible');
+    if (incoming === back) {
+      incoming.classList.add('is-visible');
+      front.classList.add('is-hidden');
+    } else {
+      incoming.classList.remove('is-hidden');
+      back.classList.remove('is-visible');
+    }
     current = next;
     showingBack = !showingBack;
     if (caption) caption.textContent = label;
