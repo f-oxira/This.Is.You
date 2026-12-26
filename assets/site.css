@@ -485,3 +485,19 @@ main{width:min(1200px,calc(100% - 2 * clamp(22px,5.5vw,88px)));margin:auto}
 .shot-image img{backface-visibility:hidden;transform-style:preserve-3d;will-change:transform,opacity}
 .shot-image img.gallery-spin-in{z-index:3!important;animation:gallery-spin-in .72s cubic-bezier(.2,.72,.2,1) both}
 .shot-image img.gallery-spin-out{z-index:2!important;animation:gallery-spin-out .72s cubic-bezier(.2,.72,.2,1) both}
+
+
+/* Consistent 3D gallery timing on every device: 2.4s per slide, 0.9s flip. */
+.shot-image{perspective:1400px!important;transform-style:preserve-3d!important}
+.shot-image img.gallery-spin-in{animation:gallery-spin-in .9s cubic-bezier(.22,.68,.18,1) both!important}
+.shot-image img.gallery-spin-out{animation:gallery-spin-out .9s cubic-bezier(.22,.68,.18,1) both!important}
+.gallery-progress span.run{animation:gallery-timer 2.4s linear infinite!important}
+@keyframes gallery-spin-in{
+  0%{opacity:0;transform:perspective(1200px) rotateY(-82deg) translateZ(-70px) scale(.88)}
+  35%{opacity:1}
+  100%{opacity:1;transform:perspective(1200px) rotateY(0deg) translateZ(0) scale(1)}
+}
+@keyframes gallery-spin-out{
+  0%{opacity:1;transform:perspective(1200px) rotateY(0deg) translateZ(0) scale(1)}
+  100%{opacity:0;transform:perspective(1200px) rotateY(82deg) translateZ(-70px) scale(.88)}
+}
