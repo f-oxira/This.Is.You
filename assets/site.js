@@ -81,6 +81,7 @@
         } catch (_) { resolve(src); }
       };
       source.onerror = () => reject(new Error('Image failed'));
+      source.crossOrigin = 'anonymous';
       source.src = src;
     });
     processedImages.set(src, task);
