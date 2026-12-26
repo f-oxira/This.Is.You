@@ -196,3 +196,24 @@
   .shot-image img.gallery-spin-out{animation:gallery-spin-out .9s cubic-bezier(.22,.68,.18,1) both!important}
   .gallery-progress span.run{animation:gallery-timer 2.4s linear infinite!important}
 }
+
+
+/* Keep the 16:9 gallery image edge-to-edge on mobile too. */
+@media screen and (max-width:800px){
+  .shot-image{
+    aspect-ratio:16/9!important;
+    width:100%!important;
+    min-height:0!important;
+    height:auto!important;
+    background:transparent!important;
+  }
+  .shot-image #gallery-image,
+  .shot-image #gallery-next{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:center!important;
+  }
+}
