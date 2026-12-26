@@ -175,3 +175,15 @@
   .profile-crop{aspect-ratio:16/9}
   .profile-crop img{transform:none}
 }
+
+
+/* The homepage uses the same dimensional 3D screenshot transition on phones. */
+@media screen and (max-width:800px){
+  .visual{perspective:1200px!important;perspective-origin:50% 45%!important;padding:0 0 10px!important}
+  .shot{transform:rotate(.5deg)!important;transform-style:preserve-3d!important}
+  .shot-image{perspective:1000px!important;transform-style:preserve-3d!important;overflow:hidden!important}
+  .shot-image img{height:clamp(230px,62vw,390px)!important;object-fit:contain!important;backface-visibility:hidden!important;transform-style:preserve-3d!important}
+  .shot-image img.gallery-spin-in{animation:gallery-spin-in .72s cubic-bezier(.2,.72,.2,1) both!important}
+  .shot-image img.gallery-spin-out{animation:gallery-spin-out .72s cubic-bezier(.2,.72,.2,1) both!important}
+  .gallery-progress{display:block!important}
+}
