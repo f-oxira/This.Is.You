@@ -523,3 +523,12 @@ main{width:min(1200px,calc(100% - 2 * clamp(22px,5.5vw,88px)));margin:auto}
   object-position:center!important;
   background:transparent!important;
 }
+
+
+/* Crop the dark canvas baked into exported screenshots, not just the gallery frame. */
+.shot-image #gallery-image,
+.shot-image #gallery-next{
+  object-fit:cover!important;
+  clip-path:inset(3.2%)!important;
+  background:transparent!important;
+}
