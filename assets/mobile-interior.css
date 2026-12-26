@@ -271,3 +271,38 @@
   .mobile-site-links a { font-size: 11.5px; }
   .button { flex-basis: 100%; }
 }
+
+
+/* Compact mobile cards and documentation navigation. Content remains unchanged. */
+@media screen and (max-width: 800px) {
+  .detail-list { gap: 7px; }
+  .detail, .content-page .detail {
+    padding: 11px 12px;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+  .detail h2, .content-page .detail h2 {
+    margin-bottom: 3px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .detail p, .content-page .detail p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .docs-menu-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .docs-menu-links a {
+    min-height: 36px;
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+  .page-cta { padding: 14px; gap: 12px; }
+  .page-cta h2 { margin: 0; font-size: 18px; line-height: 1.3; }
+  .page-cta p { margin: 4px 0 0; font-size: 12px; line-height: 1.5; }
+}
+@media screen and (max-width: 420px) {
+  .detail, .content-page .detail { padding: 10px 11px; }
+  .detail h2, .content-page .detail h2 { font-size: 12.5px; }
+  .detail p, .content-page .detail p { font-size: 11.5px; line-height: 1.48; }
+  .docs-menu-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
