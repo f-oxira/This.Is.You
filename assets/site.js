@@ -15,6 +15,7 @@
   ];
 
   const progress = document.querySelector('#gallery-progress');
+  const privacyShot = document.querySelector('.privacy-shot img');
   let current = 0;
   let showingBack = false;
   let timer = null;
@@ -160,6 +161,7 @@
 
   if (progress) progress.classList.add('run');
   loadImage(front, slides[0][0]).catch(() => {});
+  if (privacyShot) loadImage(privacyShot, 'assets/gallery/10_privacy.png').catch(() => {});
   schedule();
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop();
