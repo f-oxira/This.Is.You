@@ -14,8 +14,6 @@
     ['assets/gallery/08_settings.png', 'Your settings']
   ];
 
-  const mobile = window.matchMedia('(max-width: 800px)');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const progress = document.querySelector('#gallery-progress');
   let current = 0;
   let showingBack = false;
@@ -71,7 +69,7 @@
       incoming.classList.remove('gallery-spin-in');
       outgoing.classList.remove('gallery-spin-out');
       busy = false;
-    }, reducedMotion ? 100 : 760);
+    }, 900);
 
     current = next;
     showingBack = !showingBack;
@@ -85,7 +83,7 @@
       timer = null;
       await advance();
       schedule();
-    }, mobile.matches ? 3200 : 2400);
+    }, 2400);
   }
 
   function stop() {
