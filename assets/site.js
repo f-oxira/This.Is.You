@@ -6,6 +6,7 @@
   const caption = document.querySelector('#gallery-caption');
   const slides = [
     ['assets/gallery/01_profile_card.png', 'Player profile'],
+    ['assets/gallery/09_badges.png', 'Badges & identity tags'],
     ['assets/gallery/02_names_and_pronouns.png', 'Names & pronouns'],
     ['assets/gallery/03_flags.png', 'Flags & identity'],
     ['assets/gallery/04_style.png', 'Make it your style'],
@@ -15,6 +16,7 @@
 
   const mobile = window.matchMedia('(max-width: 800px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const progress = document.querySelector('#gallery-progress');
   let current = 0;
   let showingBack = false;
   let timer = null;
@@ -53,41 +55,28 @@
     }
 
     incoming.alt = label + ' in This Is You for Minecraft';
-    if (mobile.matches) {
-      // A simple opacity crossfade is more reliable than 3D transforms on phones.
-      incoming.classList.remove('gallery-spin-in', 'gallery-spin-out');
-      outgoing.classList.remove('gallery-spin-in', 'gallery-spin-out');
-      if (incoming === back) {
-        incoming.classList.add('is-visible');
-        front.classList.add('is-hidden');
-      } else {
-        incoming.classList.remove('is-hidden');
-        back.classList.remove('is-visible');
-      }
-      window.setTimeout(() => { busy = false; }, reducedMotion ? 50 : 500);
+    incoming.classList.remove('gallery-spin-in', 'gallery-spin-out');
+    outgoing.classList.remove('gallery-spin-in', 'gallery-spin-out');
+    void incoming.offsetWidth;
+    incoming.classList.add('gallery-spin-in');
+    outgoing.classList.add('gallery-spin-out');
+    if (incoming === back) {
+      incoming.classList.add('is-visible');
+      front.classList.add('is-hidden');
     } else {
-      incoming.classList.remove('gallery-spin-in', 'gallery-spin-out');
-      outgoing.classList.remove('gallery-spin-in', 'gallery-spin-out');
-      void incoming.offsetWidth;
-      incoming.classList.add('gallery-spin-in');
-      outgoing.classList.add('gallery-spin-out');
-      if (incoming === back) {
-        incoming.classList.add('is-visible');
-        front.classList.add('is-hidden');
-      } else {
-        incoming.classList.remove('is-hidden');
-        back.classList.remove('is-visible');
-      }
-      window.setTimeout(() => {
-        incoming.classList.remove('gallery-spin-in');
-        outgoing.classList.remove('gallery-spin-out');
-        busy = false;
-      }, 760);
+      incoming.classList.remove('is-hidden');
+      back.classList.remove('is-visible');
     }
+    window.setTimeout(() => {
+      incoming.classList.remove('gallery-spin-in');
+      outgoing.classList.remove('gallery-spin-out');
+      busy = false;
+    }, reducedMotion ? 100 : 760);
 
     current = next;
     showingBack = !showingBack;
     if (caption) caption.textContent = label;
+    if (progress) { progress.classList.remove('run'); void progress.offsetWidth; progress.classList.add('run'); }
   }
 
   function schedule() {
@@ -104,13 +93,11 @@
     timer = null;
   }
 
+  if (progress) progress.classList.add('run');
   schedule();
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop();
     else schedule();
   });
-  mobile.addEventListener?.('change', () => {
-    front.classList.remove('gallery-spin-in', 'gallery-spin-out');
-    back.classList.remove('gallery-spin-in', 'gallery-spin-out');
-  });
+
 })();
