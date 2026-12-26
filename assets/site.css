@@ -501,3 +501,25 @@ main{width:min(1200px,calc(100% - 2 * clamp(22px,5.5vw,88px)));margin:auto}
   0%{opacity:1;transform:perspective(1200px) rotateY(0deg) translateZ(0) scale(1)}
   100%{opacity:0;transform:perspective(1200px) rotateY(82deg) translateZ(-70px) scale(.88)}
 }
+
+
+/* Fit full-width 16:9 screenshots to the gallery frame without letterbox bars. */
+.shot-image{
+  aspect-ratio:16/9!important;
+  width:100%!important;
+  min-height:0!important;
+  height:auto!important;
+  background:transparent!important;
+}
+.shot-image #gallery-image,
+.shot-image #gallery-next{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  background:transparent!important;
+}
