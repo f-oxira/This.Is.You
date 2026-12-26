@@ -532,3 +532,17 @@ main{width:min(1200px,calc(100% - 2 * clamp(22px,5.5vw,88px)));margin:auto}
   clip-path:inset(3.2%)!important;
   background:transparent!important;
 }
+
+
+/* Replace the screenshot's baked-in black canvas with the site's rose-gold tone.
+   No image cropping or stretching: keep the original screenshot proportions. */
+.shot-image{
+  background:linear-gradient(135deg,#b97882 0%,#d49a9e 48%,#a96878 100%)!important;
+}
+.shot-image #gallery-image,
+.shot-image #gallery-next{
+  clip-path:none!important;
+  object-fit:contain!important;
+  background:transparent!important;
+  mix-blend-mode:lighten!important;
+}
