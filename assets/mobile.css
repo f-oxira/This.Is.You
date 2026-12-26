@@ -87,112 +87,16 @@
 }
 
 
-/* Mobile homepage gallery: use a clean 2D transition instead of the desktop 3D flip.
-   This avoids perspective/backface rendering glitches on mobile browsers. */
-@media screen and (max-width: 800px) {
-  .visual { perspective: none !important; perspective-origin: center !important; }
-  .shot { transform: none !important; transform-style: flat !important; }
-  .shot-image { perspective: none !important; transform: none !important; transform-style: flat !important; overflow: hidden !important; }
-  .shot-image img {
-    transform: none !important;
-    backface-visibility: visible !important;
-    will-change: opacity, transform;
-    transition: opacity .42s ease, transform .42s ease !important;
-  }
-  .shot-image img.gallery-spin-in {
-    z-index: 3 !important;
-    animation: mobile-gallery-in .48s ease both !important;
-  }
-  .shot-image img.gallery-spin-out {
-    z-index: 2 !important;
-    animation: mobile-gallery-out .48s ease both !important;
-  }
-  .shot-image img.gallery-next { transform: translateY(9px) scale(.985) !important; }
-  .shot-image img.gallery-next.is-visible { transform: translateY(0) scale(1) !important; }
-  .shot-image img#gallery-image.is-hidden { transform: translateY(-9px) scale(.985) !important; }
-}
-@keyframes mobile-gallery-in {
-  from { opacity: 0; transform: translateY(9px) scale(.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes mobile-gallery-out {
-  from { opacity: 1; transform: translateY(0) scale(1); }
-  to { opacity: 0; transform: translateY(-9px) scale(.985); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .shot-image img.gallery-spin-in, .shot-image img.gallery-spin-out {
-    animation: none !important;
-  }
-}
 
-
-/* Reliable mobile gallery crossfade: keep both image layers in the same frame. */
-@media screen and (max-width: 800px) {
-  .shot-image { position: relative !important; overflow: hidden !important; }
-  .shot-image #gallery-image {
-    position: relative !important; inset: auto !important; z-index: 1 !important;
-    display: block !important; width: 100% !important; height: auto !important;
-    opacity: 1; visibility: visible; transform: none !important;
-    transition: opacity .45s ease !important;
-  }
-  .shot-image #gallery-next {
-    position: absolute !important; inset: 0 !important; z-index: 2 !important;
-    display: block !important; width: 100% !important; height: 100% !important;
-    object-fit: contain !important; opacity: 0; visibility: hidden;
-    transform: none !important; transition: opacity .45s ease, visibility .45s ease !important;
-    pointer-events: none;
-  }
-  .shot-image #gallery-next.is-visible { opacity: 1 !important; visibility: visible !important; }
-  .shot-image #gallery-image.is-hidden { opacity: 0 !important; visibility: hidden !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .shot-image #gallery-image, .shot-image #gallery-next { transition: none !important; }
-}
-
-
-/* Homepage additions: compact facts and readable feature/privacy previews */
-@media screen and (max-width:800px){
-  .quick-facts{width:100%;max-width:100%;gap:7px;margin-top:18px}
-  .quick-facts>div{padding:8px 9px}
-  .quick-facts b{font-size:10px}
-  .quick-facts span{font-size:11px}
-  .profile-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-  .profile-feature{padding:0;gap:5px}
-  .profile-crop{aspect-ratio:4/3}
-  .profile-crop img{transform:none;object-fit:cover}
-  .profile-feature-caption{gap:3px}
-  .profile-feature-caption b{font-size:12px}
-  .profile-feature-caption span{font-size:9px;line-height:1.35}
-  .full-card-link{font-size:11px}
-  .privacy-showcase{padding:32px 0}
-  .privacy-shot{padding:7px}
-  .how-it-works{padding:32px 0 44px}
-  .steps li{align-items:center}
-}
-@media screen and (max-width:420px){
-  .quick-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .quick-facts span{font-size:10px}
-  .profile-crop{aspect-ratio:16/9}
-  .profile-crop img{transform:none}
-}
-
-
-
-/* Homepage gallery on phones: same 3D flip, no crop or distortion. */
+/* Mobile homepage gallery: match desktop frame fill and 3D animation. */
 @media screen and (max-width:800px){
  .visual{perspective:1200px!important;perspective-origin:50% 45%!important;padding:0 0 10px!important}
  .shot{transform:rotate(.5deg)!important;transform-style:preserve-3d!important}
- .shot-image{
-  min-height:0!important;height:clamp(230px,62vw,390px)!important;
-  perspective:1400px!important;transform-style:preserve-3d!important;
-  background:linear-gradient(135deg,#b97882 0%,#d49a9e 48%,#a96878 100%)!important;
- }
- .shot-image #gallery-image,.shot-image #gallery-next{
-  height:100%!important;width:100%!important;object-fit:contain!important;
-  backface-visibility:hidden!important;transform-style:preserve-3d!important;
- }
+ .shot-image{position:relative!important;overflow:hidden!important;min-height:0!important;height:clamp(230px,62vw,390px)!important;perspective:1400px!important;transform-style:preserve-3d!important;background:#140e1a!important}
+ .shot-image #gallery-image,.shot-image #gallery-next{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;backface-visibility:hidden!important;transform-style:preserve-3d!important}
  .shot-image img.gallery-spin-in{animation:gallery-spin-in .9s cubic-bezier(.22,.68,.18,1) both!important}
  .shot-image img.gallery-spin-out{animation:gallery-spin-out .9s cubic-bezier(.22,.68,.18,1) both!important}
  .gallery-progress{display:block!important}
  .gallery-progress span.run{animation:gallery-timer 2.4s linear infinite!important}
+ .privacy-shot{background:#201728!important;border-color:#44334e!important}
 }
