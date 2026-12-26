@@ -124,3 +124,27 @@
     animation: none !important;
   }
 }
+
+
+/* Reliable mobile gallery crossfade: keep both image layers in the same frame. */
+@media screen and (max-width: 800px) {
+  .shot-image { position: relative !important; overflow: hidden !important; }
+  .shot-image #gallery-image {
+    position: relative !important; inset: auto !important; z-index: 1 !important;
+    display: block !important; width: 100% !important; height: auto !important;
+    opacity: 1; visibility: visible; transform: none !important;
+    transition: opacity .45s ease !important;
+  }
+  .shot-image #gallery-next {
+    position: absolute !important; inset: 0 !important; z-index: 2 !important;
+    display: block !important; width: 100% !important; height: 100% !important;
+    object-fit: contain !important; opacity: 0; visibility: hidden;
+    transform: none !important; transition: opacity .45s ease, visibility .45s ease !important;
+    pointer-events: none;
+  }
+  .shot-image #gallery-next.is-visible { opacity: 1 !important; visibility: visible !important; }
+  .shot-image #gallery-image.is-hidden { opacity: 0 !important; visibility: hidden !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot-image #gallery-image, .shot-image #gallery-next { transition: none !important; }
+}
