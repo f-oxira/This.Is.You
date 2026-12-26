@@ -217,3 +217,14 @@
     object-position:center!important;
   }
 }
+
+
+/* Mobile-specific override: remove the screenshot's own black canvas edges. */
+@media screen and (max-width:800px){
+  .shot-image #gallery-image,
+  .shot-image #gallery-next{
+    object-fit:cover!important;
+    clip-path:inset(3.2%)!important;
+    background:transparent!important;
+  }
+}
