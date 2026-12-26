@@ -4,16 +4,17 @@
   if (!front || !back) return;
   const caption = document.querySelector('#gallery-caption');
   const slides = [
-    ['assets/gallery/01_profile_card.png', 'Player profile'],
-    ['assets/gallery/02_names_and_pronouns.png', 'Names & pronouns'],
-    ['assets/gallery/03_flags.png', 'Flags & identity'],
-    ['assets/gallery/04_style.png', 'Make it your style'],
-    ['assets/gallery/06_pride_capes.png', 'Capes & expression'],
-    ['assets/gallery/08_settings.png', 'Your settings']
+    ['https://raw.githubusercontent.com/f-oxira/This-Is-You/main/01_profile_card-2x.png', 'Player profile'],
+    ['https://raw.githubusercontent.com/f-oxira/This-Is-You/main/02_names_and_pronouns-2x.png', 'Names & pronouns'],
+    ['https://raw.githubusercontent.com/f-oxira/This-Is-You/main/03_flags-2x.png', 'Flags & identity'],
+    ['https://raw.githubusercontent.com/f-oxira/This-Is-You/main/04_style-2x.png', 'Make it your style'],
+    ['https://raw.githubusercontent.com/f-oxira/This-Is-You/main/05_card_themes-2x.png', 'Profile card themes'],
+    ['https://raw.githubusercontent.com/f-oxira/This-Is-You/main/06_pride_capes-2x.png', 'Capes & expression'],
+    ['https://raw.githubusercontent.com/f-oxira/This-Is-You/main/07_tags-2x.png', 'Chat tags'],
+    ['https://raw.githubusercontent.com/f-oxira/This-Is-You/main/08_settings-2x.png', 'Your settings']
   ];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0, timer = null, showingBack = false;
-  slides.forEach(([src]) => { const preload = new Image(); preload.src = src; });
   async function advance() {
     const next = (current + 1) % slides.length;
     const incoming = showingBack ? front : back;
