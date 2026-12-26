@@ -1,41 +1,9 @@
-/* Mobile-only interior layout: plain navigation and editorial sections, never card UI. */
-.mobile-site-nav { display: none; }
+/* Mobile-only interior content layout. Shared header stays identical to Overview. */
 @media screen and (max-width: 800px), screen and (max-height: 520px) and (pointer: coarse) {
   html, body { max-width: 100%; overflow-x: clip; }
   .site { width: 100%; max-width: 100%; overflow: clip; }
   .header, main, .page, .content-page, .page-intro, .detail-list, .detail,
   .docs-layout, .docs-main, .page-cta, .footer { min-width: 0; max-width: 100%; }
-  .header {
-    position: relative; display: flex; flex-wrap: wrap; align-items: center;
-    justify-content: space-between; gap: 10px 12px; min-height: 0;
-    padding: 12px clamp(15px, 4.5vw, 22px) 10px; overflow: visible; z-index: 20;
-  }
-  .header > .brand { flex: 0 1 auto; min-width: 0; margin: 0; }
-  .header > .nav { display: none !important; }
-  .mobile-site-nav {
-    display: grid; flex: 1 0 100%; grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0; width: 100%; margin: 0; padding: 5px 0 0;
-    border-top: 1px solid #ffffff20;
-  }
-  .mobile-site-nav a {
-    display: flex; align-items: center; justify-content: center;
-    min-width: 0; min-height: 34px; padding: 5px 3px;
-    color: #d8c9dc; background: transparent; border: 0; border-radius: 0;
-    font: 600 11.5px/1.25 var(--sans, Arial, sans-serif);
-    text-align: center; text-decoration: none; overflow-wrap: anywhere;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .mobile-site-nav a[aria-current="page"] {
-    color: #f2a9d3; text-decoration: underline; text-decoration-thickness: 1px;
-    text-underline-offset: 5px;
-  }
-  .mobile-site-nav a.download {
-    color: #f2a9d3; background: transparent; border: 0;
-    font-weight: 800;
-  }
-  .mobile-site-nav a:focus-visible, .docs-sidebar a:focus-visible {
-    outline: 2px solid #f2a9d3; outline-offset: 2px;
-  }
   main { width: auto; margin-inline: clamp(15px, 4.5vw, 22px); }
   .page { display: block; width: auto; padding: 27px 0 34px; }
   .page-intro { width: 100%; margin: 0 0 22px; }
@@ -128,7 +96,6 @@
   .button { flex: 1 1 135px; }
 }
 @media screen and (max-width: 350px) {
-  .mobile-site-nav a { font-size: 10.5px; }
   .docs-sidebar > a { font-size: 10.5px; }
   .button { flex-basis: 100%; }
 }
