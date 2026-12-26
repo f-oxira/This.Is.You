@@ -177,64 +177,22 @@
 }
 
 
-/* The homepage uses the same dimensional 3D screenshot transition on phones. */
+
+/* Homepage gallery on phones: same 3D flip, no crop or distortion. */
 @media screen and (max-width:800px){
-  .visual{perspective:1200px!important;perspective-origin:50% 45%!important;padding:0 0 10px!important}
-  .shot{transform:rotate(.5deg)!important;transform-style:preserve-3d!important}
-  .shot-image{perspective:1000px!important;transform-style:preserve-3d!important;overflow:hidden!important}
-  .shot-image img{height:clamp(230px,62vw,390px)!important;object-fit:contain!important;backface-visibility:hidden!important;transform-style:preserve-3d!important}
-  .shot-image img.gallery-spin-in{animation:gallery-spin-in .72s cubic-bezier(.2,.72,.2,1) both!important}
-  .shot-image img.gallery-spin-out{animation:gallery-spin-out .72s cubic-bezier(.2,.72,.2,1) both!important}
-  .gallery-progress{display:block!important}
-}
-
-
-/* Match the desktop gallery's exact 3D flip and timing on phones. */
-@media screen and (max-width:800px){
-  .shot-image{perspective:1400px!important;transform-style:preserve-3d!important}
-  .shot-image img.gallery-spin-in{animation:gallery-spin-in .9s cubic-bezier(.22,.68,.18,1) both!important}
-  .shot-image img.gallery-spin-out{animation:gallery-spin-out .9s cubic-bezier(.22,.68,.18,1) both!important}
-  .gallery-progress span.run{animation:gallery-timer 2.4s linear infinite!important}
-}
-
-
-/* Keep the 16:9 gallery image edge-to-edge on mobile too. */
-@media screen and (max-width:800px){
-  .shot-image{
-    aspect-ratio:16/9!important;
-    width:100%!important;
-    min-height:0!important;
-    height:auto!important;
-    background:transparent!important;
-  }
-  .shot-image #gallery-image,
-  .shot-image #gallery-next{
-    position:absolute!important;
-    inset:0!important;
-    width:100%!important;
-    height:100%!important;
-    object-fit:cover!important;
-    object-position:center!important;
-  }
-}
-
-
-/* Mobile-specific override: remove the screenshot's own black canvas edges. */
-@media screen and (max-width:800px){
-  .shot-image #gallery-image,
-  .shot-image #gallery-next{
-    object-fit:cover!important;
-    clip-path:inset(3.2%)!important;
-    background:transparent!important;
-  }
-}
-
-@media screen and (max-width:800px){
-  .shot-image{background:linear-gradient(135deg,#b97882 0%,#d49a9e 48%,#a96878 100%)!important}
-  .shot-image #gallery-image,.shot-image #gallery-next{
-    clip-path:none!important;
-    object-fit:contain!important;
-    mix-blend-mode:lighten!important;
-    background:transparent!important;
-  }
+ .visual{perspective:1200px!important;perspective-origin:50% 45%!important;padding:0 0 10px!important}
+ .shot{transform:rotate(.5deg)!important;transform-style:preserve-3d!important}
+ .shot-image{
+  min-height:0!important;height:clamp(230px,62vw,390px)!important;
+  perspective:1400px!important;transform-style:preserve-3d!important;
+  background:linear-gradient(135deg,#b97882 0%,#d49a9e 48%,#a96878 100%)!important;
+ }
+ .shot-image #gallery-image,.shot-image #gallery-next{
+  height:100%!important;width:100%!important;object-fit:contain!important;
+  backface-visibility:hidden!important;transform-style:preserve-3d!important;
+ }
+ .shot-image img.gallery-spin-in{animation:gallery-spin-in .9s cubic-bezier(.22,.68,.18,1) both!important}
+ .shot-image img.gallery-spin-out{animation:gallery-spin-out .9s cubic-bezier(.22,.68,.18,1) both!important}
+ .gallery-progress{display:block!important}
+ .gallery-progress span.run{animation:gallery-timer 2.4s linear infinite!important}
 }
