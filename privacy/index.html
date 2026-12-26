@@ -47,6 +47,64 @@
   .policy-document h1{font-size:26px}
   .policy-document p,.policy-document li{font-size:12px}
 }
+
+/* Mobile-first policy reading layout */
+@media screen and (max-width:800px){
+  .page.content-page{width:auto;max-width:none;padding:18px 0 30px}
+  .policy-document{
+    width:100%;max-width:none;margin:0;padding:20px 17px 26px;
+    border-radius:12px;background:rgba(255,255,255,.025);
+    line-height:1.72;font-size:14px;
+  }
+  .policy-document h1{font-size:clamp(27px,7vw,36px);line-height:1.12;letter-spacing:-.035em;margin-bottom:10px}
+  .policy-document h1+p{color:#d9c7dd;font-size:12px}
+  .policy-document h2{
+    font-size:21px;line-height:1.25;margin:32px 0 11px;padding:0 0 9px;
+    border-bottom:1px solid #e7a5d344;scroll-margin-top:18px;
+  }
+  .policy-document h3{font-size:16px;line-height:1.3;margin:23px 0 8px;color:#f4c9e4}
+  .policy-document p,.policy-document li{font-size:13px;line-height:1.72}
+  .policy-document p{margin:10px 0 13px}
+  .policy-document ul{padding-left:20px;margin:9px 0 16px}
+  .policy-document li{margin:7px 0;padding-left:1px}
+  .policy-document a{overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:#d98cbd88;text-underline-offset:3px}
+  .policy-document table{display:block;width:100%;overflow:visible;border:0;font-size:13px}
+  .policy-document thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .policy-document tbody{display:grid;gap:10px;width:100%}
+  .policy-document tr{
+    display:block;width:100%;padding:10px 12px;
+    border:1px solid #ffffff1c;border-radius:9px;
+    background:linear-gradient(145deg,#241a2bde,#1b1422de);
+  }
+  .policy-document td{
+    display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;
+    width:100%;min-width:0!important;padding:7px 0;
+    border:0;border-bottom:1px solid #ffffff12;
+    font-size:12px;line-height:1.58;overflow-wrap:anywhere;
+  }
+  .policy-document td:last-child{border-bottom:0}
+  .policy-document td::before{
+    color:#f2a9d3;font-size:10px;font-weight:800;
+    letter-spacing:.07em;text-transform:uppercase;
+  }
+  .policy-document td:nth-child(1)::before{content:"What"}
+  .policy-document td:nth-child(2)::before{content:"Why"}
+  .policy-document td:nth-child(3)::before{content:"Source"}
+  .policy-document code{font-size:11px;overflow-wrap:anywhere}
+}
+@media screen and (max-width:420px){
+  .page.content-page{padding-top:12px}
+  .policy-document{padding:17px 13px 22px;border-radius:10px}
+  .policy-document h1{font-size:28px}
+  .policy-document h2{font-size:19px;margin-top:28px}
+  .policy-document h3{font-size:15px;margin-top:20px}
+  .policy-document p,.policy-document li{font-size:12.5px;line-height:1.68}
+  .policy-document td{grid-template-columns:68px minmax(0,1fr);gap:8px;font-size:11.5px}
+  .policy-document td::before{font-size:9px}
+}
+@media screen and (max-width:340px){
+  .policy-document td{grid-template-columns:58px minmax(0,1fr);gap:6px}
+}
 </style>
 </head>
 <body><div class="site">
