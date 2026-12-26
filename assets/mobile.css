@@ -85,3 +85,42 @@
   .button { flex-basis: 100%; }
   .footer { padding-inline: 14px; }
 }
+
+
+/* Mobile homepage gallery: use a clean 2D transition instead of the desktop 3D flip.
+   This avoids perspective/backface rendering glitches on mobile browsers. */
+@media screen and (max-width: 800px) {
+  .visual { perspective: none !important; perspective-origin: center !important; }
+  .shot { transform: none !important; transform-style: flat !important; }
+  .shot-image { perspective: none !important; transform: none !important; transform-style: flat !important; overflow: hidden !important; }
+  .shot-image img {
+    transform: none !important;
+    backface-visibility: visible !important;
+    will-change: opacity, transform;
+    transition: opacity .42s ease, transform .42s ease !important;
+  }
+  .shot-image img.gallery-spin-in {
+    z-index: 3 !important;
+    animation: mobile-gallery-in .48s ease both !important;
+  }
+  .shot-image img.gallery-spin-out {
+    z-index: 2 !important;
+    animation: mobile-gallery-out .48s ease both !important;
+  }
+  .shot-image img.gallery-next { transform: translateY(9px) scale(.985) !important; }
+  .shot-image img.gallery-next.is-visible { transform: translateY(0) scale(1) !important; }
+  .shot-image img#gallery-image.is-hidden { transform: translateY(-9px) scale(.985) !important; }
+}
+@keyframes mobile-gallery-in {
+  from { opacity: 0; transform: translateY(9px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes mobile-gallery-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-9px) scale(.985); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot-image img.gallery-spin-in, .shot-image img.gallery-spin-out {
+    animation: none !important;
+  }
+}
