@@ -424,3 +424,51 @@ main{width:min(1200px,calc(100% - 2 * clamp(22px,5.5vw,88px)));margin:auto}
 @media(hover:none){
   .button:hover,.detail:hover,.nav .download:hover{transform:none}
 }
+
+
+/* Homepage content: feature crops, installation facts and privacy proof */
+.home{align-items:center}
+.quick-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px;max-width:510px;margin:22px 0 0}
+.quick-facts>div{display:flex;flex-direction:column;gap:3px;padding:9px 11px;border:1px solid #ffffff1c;border-radius:7px;background:#ffffff08;min-width:0}
+.quick-facts b{font-size:10px;color:var(--pink);letter-spacing:.04em}
+.quick-facts span{font-size:11px;line-height:1.45;color:#e7dce9}
+.profile-preview{min-width:0;padding:0}
+.profile-preview .visual-glow{inset:0}
+.profile-feature-grid{position:relative;display:grid;gap:12px}
+.profile-feature{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:10px;border:1px solid #9a719d66;border-radius:10px;background:linear-gradient(145deg,#281b32,#1a1222);box-shadow:0 12px 32px #08050c55;min-width:0;transition:transform .2s,border-color .2s}
+.profile-feature:hover{transform:translateY(-2px);border-color:#f2a9d3aa}
+.profile-crop{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:3.35/1;border-radius:6px;background:#1b1028}
+.profile-crop img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.82);filter:none}
+.crop-badges .profile-crop img{transform-origin:50% 29%}
+.crop-names .profile-crop img{transform-origin:50% 59%}
+.crop-flags .profile-crop img{transform-origin:50% 45%}
+.profile-feature-caption{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:0 2px}
+.profile-feature-caption b{font-size:12px;color:#fff4ff}
+.profile-feature-caption span{font-size:10px;line-height:1.45;color:var(--muted)}
+.full-card-link,.text-link{display:inline-flex;align-items:center;gap:8px;margin-top:13px;color:var(--pink);font-size:11px;font-weight:800;text-decoration:underline;text-decoration-color:#f2a9d355;text-underline-offset:4px}
+.full-card-link:hover,.text-link:hover{color:#fff}
+.privacy-showcase{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:clamp(28px,6vw,76px);padding:clamp(42px,6vw,76px) 0;border-top:1px solid #ffffff18}
+.section-kicker{margin:0 0 10px;color:var(--pink);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.privacy-copy h2,.section-heading h2{margin:0 0 14px;font:600 clamp(30px,4vw,46px)/1.05 var(--serif);letter-spacing:-.04em;color:#fff8ff}
+.privacy-copy>p:not(.section-kicker){max-width:440px;margin:0;color:var(--muted);font-size:14px;line-height:1.75}
+.privacy-shot{display:block;position:relative;min-width:0;padding:9px;border:1px solid #9a719d77;border-radius:11px;background:linear-gradient(145deg,#38273f,#120d17);box-shadow:0 20px 60px #08050c88}
+.privacy-shot img{display:block;width:100%;height:auto;border-radius:6px}
+.privacy-shot>span{display:flex;justify-content:space-between;gap:12px;padding:10px 3px 1px;color:var(--pink);font-size:10px;font-weight:800}
+.how-it-works{padding:clamp(38px,5vw,64px) 0 clamp(52px,7vw,82px);border-top:1px solid #ffffff18}
+.section-heading{margin-bottom:22px}
+.section-heading h2{margin-bottom:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;align-items:flex-start;gap:13px;min-width:0;padding:18px;border:1px solid #ffffff1c;border-radius:9px;background:linear-gradient(145deg,#241a2bde,#1b1422de)}
+.step-number{flex:0 0 auto;color:var(--pink);font:600 24px/1 var(--serif)}
+.steps h3{margin:0 0 6px;font-size:13px;color:#fff8ff}
+.steps p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.steps kbd{display:inline-block;padding:1px 6px;border:1px solid #80658b88;border-bottom-width:2px;border-radius:4px;background:#120d18;color:#f8d8ec;font:700 11px var(--sans)}
+@media(max-width:800px){
+  .home{gap:30px}
+  .profile-preview{width:100%;max-width:650px;margin:0 auto}
+  .privacy-showcase{grid-template-columns:1fr;gap:20px;padding:40px 0}
+  .privacy-copy h2,.section-heading h2{font-size:clamp(29px,6vw,38px)}
+  .privacy-copy>p:not(.section-kicker){font-size:13px}
+  .steps{grid-template-columns:1fr;gap:8px}
+  .steps li{padding:13px 15px}
+}
