@@ -437,11 +437,8 @@ main{width:min(1200px,calc(100% - 2 * clamp(22px,5.5vw,88px)));margin:auto}
 .profile-feature-grid{position:relative;display:grid;gap:12px}
 .profile-feature{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:10px;border:1px solid #9a719d66;border-radius:10px;background:linear-gradient(145deg,#281b32,#1a1222);box-shadow:0 12px 32px #08050c55;min-width:0;transition:transform .2s,border-color .2s}
 .profile-feature:hover{transform:translateY(-2px);border-color:#f2a9d3aa}
-.profile-crop{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:3.35/1;border-radius:6px;background:#1b1028}
-.profile-crop img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.82);filter:none}
-.crop-badges .profile-crop img{transform-origin:50% 29%}
-.crop-names .profile-crop img{transform-origin:50% 59%}
-.crop-flags .profile-crop img{transform-origin:50% 45%}
+.profile-crop{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;border-radius:6px;background:#1b1028}
+.profile-crop img{display:block;width:100%;height:100%;object-fit:contain;transform:none;filter:none}
 .profile-feature-caption{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:0 2px}
 .profile-feature-caption b{font-size:12px;color:#fff4ff}
 .profile-feature-caption span{font-size:10px;line-height:1.45;color:var(--muted)}
