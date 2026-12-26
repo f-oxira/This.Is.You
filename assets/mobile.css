@@ -228,3 +228,13 @@
     background:transparent!important;
   }
 }
+
+@media screen and (max-width:800px){
+  .shot-image{background:linear-gradient(135deg,#b97882 0%,#d49a9e 48%,#a96878 100%)!important}
+  .shot-image #gallery-image,.shot-image #gallery-next{
+    clip-path:none!important;
+    object-fit:contain!important;
+    mix-blend-mode:lighten!important;
+    background:transparent!important;
+  }
+}
