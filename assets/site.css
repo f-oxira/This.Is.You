@@ -503,3 +503,15 @@ main{width:min(1200px,calc(100% - 2 * clamp(22px,5.5vw,88px)));margin:auto}
 @media screen and (max-width:800px){
   .shot-image{background:linear-gradient(135deg,#241333 0%,#48205f 48%,#8b4b91 100%)!important}
 }
+
+
+/* Gallery image stretch: fill the frame edge-to-edge, including both slideshow layers. */
+.shot-image #gallery-image,
+.shot-image #gallery-next{
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:fill!important;
+  object-position:center!important;
+}
+.shot-image{overflow:hidden!important}
