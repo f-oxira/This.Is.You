@@ -100,3 +100,16 @@
  .gallery-progress span.run{animation:gallery-timer 2.4s linear infinite!important}
  .privacy-shot{background:#201728!important;border-color:#44334e!important}
 }
+
+
+/* Mobile gallery stretch: use the full frame dimensions rather than preserving image ratio. */
+@media screen and (max-width:800px){
+  .shot-image #gallery-image,
+  .shot-image #gallery-next{
+    width:100%!important;
+    height:100%!important;
+    max-width:none!important;
+    object-fit:fill!important;
+    object-position:center!important;
+  }
+}
