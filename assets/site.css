@@ -144,7 +144,7 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); color: var(--text); font:
   color: var(--accent); text-decoration: underline; text-decoration-color: #8b5d43;
   text-underline-offset: 3px;
 }
-.detail p a:hover, .detail h2 a:hover, .docs-main a:hover, .policy-document a:hover { color: #e0e9b8; }
+.detail p a:hover, .detail h2 a:hover, .docs-main a:hover, .policy-document a:hover { color: #f0c1a3; }
 .page-cta {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
   margin-top: 54px; padding: 24px 0; border-block: 1px solid var(--line);
@@ -255,7 +255,7 @@ pre, .code-block { max-width: 100%; overflow-x: auto; padding: 14px; border: 1px
 /* Features: image-led field notes, not a repeated card grid */
 .feature-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,.48fr); gap:40px; align-items:end; padding-bottom:35px; border-bottom:1px solid #48505a; }
 .feature-index { color:var(--accent); font:11px var(--mono); line-height:1.8; }
-.feature-index p { margin:0; }
+.feature-index p { margin:0; }\n.feature-index .feature-stat { margin-top:16px; color:var(--text); }
 .feature-group { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(28px,6vw,82px); align-items:center; padding:42px 0; border-bottom:1px solid #48505a; }
 .feature-group:nth-of-type(even) { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); }
 .feature-group:nth-of-type(even) .feature-image { order:2; }
