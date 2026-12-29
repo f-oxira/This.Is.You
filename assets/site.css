@@ -225,7 +225,6 @@ pre, .code-block { max-width: 100%; overflow-x: auto; padding: 14px; border: 1px
 /* Project-specific page compositions */
 :root { --paper: #000000; --surface-raised: #0a0a0a; --accent-soft: #ff4fa3; }
 .header { background: var(--bg); }
-.brand em { color: var(--accent); }
 .nav .download { border-color: var(--accent); color: var(--accent); }
 .home { grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); }
 .hero-copy h1 { max-width: 9ch; }
