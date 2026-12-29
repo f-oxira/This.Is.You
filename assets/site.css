@@ -65,7 +65,7 @@ main { width: min(1180px, calc(100% - 2 * var(--gutter))); margin: 0 auto; paddi
   font-size: 12px; font-weight: 720; line-height: 1.4; transition: background .14s ease, color .14s ease, border-color .14s ease;
 }
 .button.primary { color: var(--accent-ink); background: var(--accent); }
-.button.primary:hover { background: #ff8bc2; }
+.button.primary:hover { background: #ff4fa3; }
 .button.secondary { color: var(--text); border-color: var(--line); background: transparent; }
 .button.secondary:hover { border-color: var(--accent); color: var(--accent); }
 .actions .text-link { font-size: 12px; }
@@ -103,7 +103,7 @@ main { width: min(1180px, calc(100% - 2 * var(--gutter))); margin: 0 auto; paddi
   max-width: 43ch; margin: 0 0 20px; color: var(--muted); font-size: 13px; line-height: 1.8;
 }
 .text-link { color: var(--accent); font-size: 12px; font-weight: 700; text-underline-offset: 4px; }
-.text-link:hover { color: #ff8bc2; }
+.text-link:hover { color: #ff4fa3; }
 .privacy-shot { min-width: 0; }
 .privacy-shot img { display: block; width: 100%; border: 1px solid var(--line); background: var(--surface); }
 .privacy-shot > span { display: block; margin-top: 9px; color: var(--quiet); font: 10px var(--mono); text-align: right; }
@@ -139,7 +139,7 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); color: var(--text); font:
   color: var(--accent); text-decoration: underline; text-decoration-color: var(--accent);
   text-underline-offset: 3px;
 }
-.detail p a:hover, .detail h2 a:hover, .docs-main a:hover, .policy-document a:hover { color: #ff8bc2; }
+.detail p a:hover, .detail h2 a:hover, .docs-main a:hover, .policy-document a:hover { color: #ff4fa3; }
 .page-cta {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
   margin-top: 54px; padding: 24px 0; border-block: 1px solid var(--line);
@@ -223,7 +223,7 @@ pre, .code-block { max-width: 100%; overflow-x: auto; padding: 14px; border: 1px
 }
 
 /* Project-specific page compositions */
-:root { --paper: #000000; --surface-raised: #0a0a0a; --accent-soft: #24101b; }
+:root { --paper: #000000; --surface-raised: #0a0a0a; --accent-soft: #ff4fa3; }
 .header { background: var(--bg); }
 .brand em { color: var(--accent); }
 .nav .download { border-color: var(--accent); color: var(--accent); }
@@ -239,9 +239,9 @@ pre, .code-block { max-width: 100%; overflow-x: auto; padding: 14px; border: 1px
 .footer { border-color: #333333; }
 .nav a[aria-current="page"] { text-decoration-thickness: 2px; }
 .text-link, .detail p a, .detail h2 a, .docs-main a, .policy-document a { color: var(--accent); }
-.text-link:hover, .detail p a:hover, .detail h2 a:hover, .docs-main a:hover, .policy-document a:hover { color: #ff8bc2; }
+.text-link:hover, .detail p a:hover, .detail h2 a:hover, .docs-main a:hover, .policy-document a:hover { color: #ff4fa3; }
 .button.primary { background: var(--accent); color: var(--accent-ink); }
-.button.primary:hover { background: #ff8bc2; }
+.button.primary:hover { background: #ff4fa3; }
 .button.secondary:hover { border-color: var(--accent); color: var(--accent); }
 :focus-visible { outline-color: var(--accent); }
 
@@ -305,7 +305,7 @@ pre, .code-block { max-width: 100%; overflow-x: auto; padding: 14px; border: 1px
 .policy-document td { color:var(--muted); }
 .policy-document code { color:var(--text); overflow-wrap:anywhere; }
 .policy-document a { color:var(--accent); }
-.policy-document a:hover { color:#ff8bc2; }
+.policy-document a:hover { color:#ff4fa3; }
 @media(max-width:760px) {
  .feature-intro,.feature-group,.feature-group:nth-of-type(even),.docs-overview { grid-template-columns:1fr; gap:22px; }
  .feature-group:nth-of-type(even) .feature-image { order:0; }
