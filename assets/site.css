@@ -31,7 +31,7 @@ img, video, iframe, svg { max-width: 100%; }
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 15px; font-weight: 720; letter-spacing: -.04em; }
 .brand img { width: 30px; height: 30px; object-fit: contain; }
-.brand em { color: var(--accent); font-style: normal; }
+.brand em { color: inherit; font-style: normal; }
 .nav { display: flex; align-items: center; justify-content: flex-end; gap: clamp(12px, 1.45vw, 22px); }
 .nav a {
   flex: 0 0 auto; color: var(--muted); font-size: 12px; font-weight: 560;
